@@ -142,7 +142,7 @@ public record ShepherdCollar(double callRangeMultiplier, double alertRadius, int
         if (m instanceof Enemy) {
             return true;
         }
-        return (m.getType() == EntityType.WOLF || m.getType() == EntityType.FOX) && m.getTarget() == animal;
+        return (m.getType() == net.minecraft.world.entity.EntityTypes.WOLF || m.getType() == net.minecraft.world.entity.EntityTypes.FOX) && m.getTarget() == animal;
     }
 
     // ------------------------------------------------------------ muster point

@@ -26,7 +26,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.animal.wolf.Wolf;
@@ -113,15 +113,15 @@ public final class CampanileGameTests {
     }
 
     private static void untunedRing(GameTestHelper helper) {
-        helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 2));
         int hit = Ring.ring(helper.getLevel(), centre(helper), null, 8.0D, 1.0D, null, null, SOUND, 1.0F);
         helper.assertTrue(hit == 0, "an untuned ring touched " + hit + " mobs");
         helper.succeed();
     }
 
     private static void creatureMatch(GameTestHelper helper) {
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
-        Cow cow = helper.spawn(EntityType.COW, new BlockPos(4, 1, 4));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 2));
+        Cow cow = helper.spawn(EntityTypes.COW, new BlockPos(4, 1, 4));
         int hit = Ring.ring(helper.getLevel(), centre(helper), null, 8.0D, 1.0D, null,
                 undead(new TuneAction.Pacify(30.0D)), SOUND, 1.0F);
         helper.assertTrue(hit == 1, "undead tuning matched " + hit + " mobs, wanted 1");
@@ -131,7 +131,7 @@ public final class CampanileGameTests {
     }
 
     private static void pacify(GameTestHelper helper) {
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 2));
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         zombie.setTarget(player);
         Ring.ring(helper.getLevel(), centre(helper), null, 8.0D, 1.0D, null, undead(new TuneAction.Pacify(30.0D)),
@@ -143,7 +143,7 @@ public final class CampanileGameTests {
     }
 
     private static void push(GameTestHelper helper) {
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(5, 1, 3));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(5, 1, 3));
         Vec3 c = centre(helper);
         double before = zombie.position().distanceTo(c);
         Ring.ring(helper.getLevel(), c, null, 8.0D, 1.0D, null, undead(new TuneAction.Push(3.0D)), SOUND, 1.0F);
@@ -156,17 +156,17 @@ public final class CampanileGameTests {
 
     private static void exempt(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        Wolf pet = helper.spawn(EntityType.WOLF, new BlockPos(2, 1, 2));
-        Wolf wild = helper.spawn(EntityType.WOLF, new BlockPos(4, 1, 4));
+        Wolf pet = helper.spawn(EntityTypes.WOLF, new BlockPos(2, 1, 2));
+        Wolf wild = helper.spawn(EntityTypes.WOLF, new BlockPos(4, 1, 4));
         pet.tame(player);
         helper.assertTrue(Ring.exempt(pet), "a tamed wolf is not exempt");
         helper.assertTrue(!Ring.exempt(wild), "a wild wolf is exempt");
-        helper.assertTrue(Ring.exempt(helper.spawn(EntityType.WITHER, new BlockPos(3, 1, 3))), "the wither is not exempt");
+        helper.assertTrue(Ring.exempt(helper.spawn(EntityTypes.WITHER, new BlockPos(3, 1, 3))), "the wither is not exempt");
         helper.succeed();
     }
 
     private static void discord(GameTestHelper helper) {
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 2));
         AttributeInstance fire = zombie.getAttribute(Elements.FIRE.resistance());
         helper.assertTrue(fire != null, "zombies have no fire resistance attribute");
         double before = fire.getValue();
@@ -289,7 +289,7 @@ public final class CampanileGameTests {
             }
         }
         helper.assertTrue(undead != null, "no undead tuning in the table");
-        helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 2));
         BellTune rough = BellTune.root(undead);
         BellTune tuned = rough;
         for (int p = 0; p < 3; p++) {
@@ -332,7 +332,7 @@ public final class CampanileGameTests {
     }
 
     private static void stormAura(GameTestHelper helper) {
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 2));
         helper.assertTrue(com.fundamentum.element.ElementAuras.get(zombie).isEmpty(), "zombie started with an aura");
         com.oculifelis.campanile.bell.SeriesTies.chargeStorm(zombie);
         helper.assertTrue(com.fundamentum.element.ElementAuras.find(zombie,
@@ -342,7 +342,7 @@ public final class CampanileGameTests {
     }
 
     private static void discordReaction(GameTestHelper helper) {
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 2));
         ServerLevel level = helper.getLevel();
         com.fundamentum.element.ElementEvents.Reaction plain = net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
                 new com.fundamentum.element.ElementEvents.Reaction(Campanile.id("test"), null, zombie,
@@ -371,9 +371,9 @@ public final class CampanileGameTests {
         level.setBlock(abs, level.getBlockState(abs).setValue(BelfryChimeBlock.HAS_BELL, true)
                 .setValue(BelfryChimeBlock.WARDED, true), 3);
         helper.assertTrue(!be.sensesMob(level), "a warding chime sensed a mob with none near");
-        helper.spawn(EntityType.COW, new BlockPos(2, 1, 2));
+        helper.spawn(EntityTypes.COW, new BlockPos(2, 1, 2));
         helper.assertTrue(!be.sensesMob(level), "an undead chime sensed a cow");
-        helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 1, 4));
+        helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 1, 4));
         helper.assertTrue(be.sensesMob(level), "an undead chime missed a zombie");
         helper.succeedWhen(() -> helper.assertTrue(level.getBlockState(abs).getValue(BelfryChimeBlock.RINGING),
                 "the warding chime did not ring by itself"));

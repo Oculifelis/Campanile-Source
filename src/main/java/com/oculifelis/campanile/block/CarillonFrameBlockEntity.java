@@ -143,7 +143,7 @@ public class CarillonFrameBlockEntity extends BlockEntity {
         rung.add(slot);
         Bell b = item.bell();
         com.oculifelis.campanile.bell.Soundboard.ringVoid(level, worldPosition, m -> Ring.ringStack(level,
-                worldPosition.getCenter(), null, b.radius() * rule.rangeMultiplier() * m, b.strength(), stack,
+                net.minecraft.world.phys.Vec3.atCenterOf(worldPosition), null, b.radius() * rule.rangeMultiplier() * m, b.strength(), stack,
                 b.sound(), b.pitch() * (1.0F + 0.06F * slot), rule.ringIn() ? Ring.Mods.NONE : Ring.Mods.NONE.noRingIn()));
         changed();
         return true;

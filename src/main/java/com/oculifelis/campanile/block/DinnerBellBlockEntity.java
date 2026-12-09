@@ -59,7 +59,7 @@ public class DinnerBellBlockEntity extends BlockEntity {
             level.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.25F, pitch * 1.6F);
             level.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 1.2F, pitch);
         }
-        Vec3 c = worldPosition.getCenter();
+        Vec3 c = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
         double b = rule.buffRadius();
         for (Player p : level.getEntitiesOfClass(Player.class, new AABB(c, c).inflate(b))) {
             if (p.distanceToSqr(c) <= b * b && !p.isSpectator()) {
@@ -75,7 +75,7 @@ public class DinnerBellBlockEntity extends BlockEntity {
 
     /** Villagers not trading or asleep, owned pets not sitting, and collared animals, each within its reach. */
     public static List<Mob> callable(Level level, BlockPos pos, DinnerBell rule) {
-        Vec3 c = pos.getCenter();
+        Vec3 c = net.minecraft.world.phys.Vec3.atCenterOf(pos);
         double far = Math.max(rule.callRadius(), rule.collarRadius());
         List<Mob> out = new ArrayList<>();
         for (Mob mob : level.getEntitiesOfClass(Mob.class, new AABB(c, c).inflate(far))) {

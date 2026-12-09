@@ -109,7 +109,7 @@ final class LinkTests {
 
     private static void collar(GameTestHelper helper) {
         arm();
-        Mob sheep = WeekTests.still(helper, EntityType.SHEEP, new Vec3(2.5D, 1.0D, 2.5D));
+        Mob sheep = WeekTests.still(helper, net.minecraft.world.entity.EntityTypes.SHEEP, new Vec3(2.5D, 1.0D, 2.5D));
         helper.assertTrue(Readouts.read(LinkIds.SHEPHERD_COLLAR, Readouts.Query.of(sheep)).isEmpty(),
                 "a bare sheep read as collared");
         helper.assertTrue(Readouts.read(LinkIds.SHEPHERD_COLLAR,

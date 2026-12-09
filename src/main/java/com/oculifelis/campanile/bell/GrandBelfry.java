@@ -170,7 +170,7 @@ public record GrandBelfry(int radius, int channels, int minCooldown, int maxSour
         GrandBelfry rule = get();
         double r2 = (double) rule.radius * rule.radius;
         for (GrandBelfryCrownBlockEntity be : loaded(server)) {
-            if (be.getBlockPos().getCenter().distanceToSqr(event.getTarget().position()) <= r2) {
+            if (net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()).distanceToSqr(event.getTarget().position()) <= r2) {
                 be.bridge(server, FULGURUM, rule.reactionChannel);
             }
         }

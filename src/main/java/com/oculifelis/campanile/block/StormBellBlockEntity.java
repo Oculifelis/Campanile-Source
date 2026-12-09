@@ -122,7 +122,7 @@ public class StormBellBlockEntity extends BlockEntity {
         }
         lastToll = now;
         boolean storm = thunder || storming(level);
-        Vec3 c = worldPosition.getCenter();
+        Vec3 c = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
         level.playSound(null, worldPosition, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 3.0F, 0.6F);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y - 0.3D, c.z, 16, 0.4D, 0.3D, 0.4D, 0.05D);
         calm(level, c, rule, storm ? rule.discordTicks() : rule.manualDiscord(), ringer);
@@ -135,7 +135,7 @@ public class StormBellBlockEntity extends BlockEntity {
                 be.getPersistentData().putLong(StormBellTollEvent.PRIMED_UNTIL_KEY, now + rule.primeTicks());
                 be.setChanged();
                 primed.add(be.getBlockPos());
-                Vec3 p = be.getBlockPos().getCenter();
+                Vec3 p = net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos());
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y + 0.6D, p.z, 10, 0.3D, 0.4D, 0.3D, 0.02D);
             }
             for (BlockEntity be : StormBell.blockEntities(level, worldPosition, rule.primeRadius(), rule.relayTargets())) {

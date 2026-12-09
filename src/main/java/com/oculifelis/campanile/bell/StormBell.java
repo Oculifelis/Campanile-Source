@@ -125,7 +125,7 @@ public record StormBell(double lightningRadius, int ambientInterval, double effe
         StormBell rule = get();
         double r2 = rule.lightningRadius * rule.lightningRadius;
         for (BlockPos pos : new ArrayList<>(set)) {
-            if (pos.getCenter().distanceToSqr(bolt.position()) <= r2 && level.isLoaded(pos)
+            if (net.minecraft.world.phys.Vec3.atCenterOf(pos).distanceToSqr(bolt.position()) <= r2 && level.isLoaded(pos)
                     && level.getBlockEntity(pos) instanceof StormBellBlockEntity bell) {
                 bell.lightning(level);
             }

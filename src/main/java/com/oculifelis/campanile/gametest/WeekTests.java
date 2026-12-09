@@ -205,13 +205,13 @@ final class WeekTests {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         helper.assertTrue(!com.oculifelis.campanile.block.DoorChimeBlock.Filter.HOSTILES.matches(player),
                 "the hostiles filter let a player through");
-        still(helper, EntityType.COW, new Vec3(2.5D, 1.5D, 2.5D));
+        still(helper, net.minecraft.world.entity.EntityTypes.COW, new Vec3(2.5D, 1.5D, 2.5D));
         helper.runAfterDelay(6, () -> {
             helper.assertTrue(helper.getBlockEntity(chime, com.oculifelis.campanile.block.DoorChimeBlockEntity.class)
                     .rings() == 0, "a cow set off a hostiles-only chime");
             helper.assertTrue(!helper.getBlockState(lamp).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT),
                     "the lamp lit with no hostile in the doorway");
-            still(helper, EntityType.ZOMBIE, new Vec3(2.5D, 1.0D, 2.5D));
+            still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(2.5D, 1.0D, 2.5D));
         });
         helper.runAfterDelay(9, () -> {
             BlockState s = helper.getBlockState(chime);
@@ -227,7 +227,7 @@ final class WeekTests {
 
     private static void doorStanding(GameTestHelper helper) {
         BlockPos chime = doorChime(helper, com.oculifelis.campanile.block.DoorChimeBlock.Filter.ALL);
-        still(helper, EntityType.ZOMBIE, new Vec3(2.5D, 1.0D, 2.5D));
+        still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(2.5D, 1.0D, 2.5D));
         helper.runAfterDelay(60, () -> {
             com.oculifelis.campanile.block.DoorChimeBlockEntity be =
                     helper.getBlockEntity(chime, com.oculifelis.campanile.block.DoorChimeBlockEntity.class);
@@ -244,8 +244,8 @@ final class WeekTests {
         double rad = 6.0D * com.oculifelis.campanile.bell.TuneRules.get().stageRadius()[0];
         double off = rad * Math.min(1.5D, (1.0D + sc.callRangeMultiplier()) / 2.0D);
         Vec3 c = helper.absoluteVec(new Vec3(3.5D, 2.0D, 3.5D));
-        Mob collared = still(helper, EntityType.SHEEP, new Vec3(3.5D, 2.0D + off, 3.5D));
-        Mob bare = still(helper, EntityType.SHEEP, new Vec3(4.5D, 2.0D + off, 3.5D));
+        Mob collared = still(helper, net.minecraft.world.entity.EntityTypes.SHEEP, new Vec3(3.5D, 2.0D + off, 3.5D));
+        Mob bare = still(helper, net.minecraft.world.entity.EntityTypes.SHEEP, new Vec3(4.5D, 2.0D + off, 3.5D));
         helper.assertTrue(com.oculifelis.campanile.bell.ShepherdCollar.fit(collared), "the sheep took no collar");
         helper.assertTrue(com.oculifelis.campanile.bell.ShepherdCollar.collared(collared)
                 && !com.oculifelis.campanile.bell.ShepherdCollar.collared(bare), "collar state is wrong");
@@ -261,19 +261,19 @@ final class WeekTests {
 
     private static void collarAlert(GameTestHelper helper) {
         com.oculifelis.campanile.bell.ShepherdCollar sc = com.oculifelis.campanile.bell.ShepherdCollar.get();
-        Mob sheep = still(helper, EntityType.SHEEP, new Vec3(1.5D, 2.0D, 1.5D));
+        Mob sheep = still(helper, net.minecraft.world.entity.EntityTypes.SHEEP, new Vec3(1.5D, 2.0D, 1.5D));
         helper.assertTrue(!sc.alert(helper.getLevel(), sheep), "a bare sheep jingled");
         com.oculifelis.campanile.bell.ShepherdCollar.fit(sheep);
         helper.assertTrue(!sc.alert(helper.getLevel(), sheep), "the collar jingled with no threat near");
-        still(helper, EntityType.ZOMBIE, new Vec3(4.5D, 2.0D, 1.5D));
+        still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(4.5D, 2.0D, 1.5D));
         helper.assertTrue(sc.alert(helper.getLevel(), sheep), "the collar stayed quiet with a zombie 3 blocks off");
         helper.assertTrue(!sc.alert(helper.getLevel(), sheep), "the collar jingled again inside its cooldown");
         helper.succeed();
     }
 
     private static void collarShears(GameTestHelper helper) {
-        Mob cow = still(helper, EntityType.COW, new Vec3(1.5D, 2.0D, 1.5D));
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.0D, 1.5D));
+        Mob cow = still(helper, net.minecraft.world.entity.EntityTypes.COW, new Vec3(1.5D, 2.0D, 1.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.0D, 1.5D));
         helper.assertTrue(!com.oculifelis.campanile.bell.ShepherdCollar.fit(zombie), "a zombie took a collar");
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         ItemStack collar = new ItemStack(CampanileRegistry.SHEPHERDS_COLLAR.get());
@@ -286,7 +286,7 @@ final class WeekTests {
                 new ItemStack(net.minecraft.world.item.Items.SHEARS));
         player.setShiftKeyDown(true);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player
-                .PlayerInteractEvent.EntityInteract(player, net.minecraft.world.InteractionHand.MAIN_HAND, cow));
+                .PlayerInteractEvent.EntityInteract(player, net.minecraft.world.InteractionHand.MAIN_HAND, cow, cow.position()));
         helper.assertTrue(!com.oculifelis.campanile.bell.ShepherdCollar.collared(cow), "shears left the collar on");
         helper.assertTrue(player.getInventory().countItem(CampanileRegistry.SHEPHERDS_COLLAR.get()) == 1,
                 "the collar did not come back");
@@ -314,7 +314,7 @@ final class WeekTests {
                     "full Perigee tide gives " + peri);
             double stage = com.oculifelis.campanile.bell.TuneRules.get().stageRadius()[0];
             Vec3 c = helper.absoluteVec(new Vec3(3.5D, 2.0D, 3.5D));
-            Mob mid = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.0D + stage * 11.0D, 3.5D));
+            Mob mid = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.0D + stage * 11.0D, 3.5D));
             com.oculifelis.campanile.bell.Tidebell.testTide = 0.0D;
             Ring.ringStack(helper.getLevel(), c, null, 8.0D, 1.0D, tidebell(), Campanile.id("bell.prismarine"), 0.8F);
             helper.assertTrue(!mid.hasEffect(MobEffects.WEAKNESS), "the low-tide ring reached 11 blocks");
@@ -339,7 +339,7 @@ final class WeekTests {
         }
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.snapTo(helper.absoluteVec(new Vec3(1.5D, 1.0D, 2.5D)));
-        Mob drowned = still(helper, EntityType.DROWNED, new Vec3(6.5D, 1.0D, 2.5D));
+        Mob drowned = still(helper, net.minecraft.world.entity.EntityTypes.DROWNED, new Vec3(6.5D, 1.0D, 2.5D));
         com.oculifelis.campanile.bell.Tidebell.testTide = 0.0D;
         try {
             ItemStack bell = tidebell();
@@ -363,8 +363,8 @@ final class WeekTests {
                 "the Nether falls back to " + r);
         double full = com.oculifelis.campanile.bell.Tidebell.tideFor(net.minecraft.world.level.Level.OVERWORLD, 18000L);
         helper.assertTrue(full >= 0.0D && full <= 1.0D, "Overworld tide " + full + " is out of range");
-        Mob cod = still(helper, EntityType.COD, new Vec3(2.5D, 2.0D, 2.5D));
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(5.5D, 2.0D, 5.5D));
+        Mob cod = still(helper, net.minecraft.world.entity.EntityTypes.COD, new Vec3(2.5D, 2.0D, 2.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(5.5D, 2.0D, 5.5D));
         helper.assertTrue(Math.abs(com.oculifelis.campanile.bell.Tidebell.aquaticFactor(cod, tb.aquaticBonus()) - 1.15D)
                 < 1.0E-6D, "a cod got no aquatic bonus");
         helper.assertTrue(com.oculifelis.campanile.bell.Tidebell.aquaticFactor(zombie, tb.aquaticBonus()) == 1.0D,
@@ -450,7 +450,7 @@ final class WeekTests {
                 }
             }
         }
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 1.0D, 1.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 1.0D, 1.5D));
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         Vec3 at = helper.absoluteVec(new Vec3(3.5D, 1.0D, 6.0D));
         player.snapTo(at.x, at.y, at.z, yaw, 0.0F);
@@ -510,7 +510,7 @@ final class WeekTests {
         bell.setDamageValue(7);
         BellMountBlockEntity be = mount(helper, yoke, CampanileRegistry.OAK_YOKE.get().defaultBlockState()
                 .setValue(BellMountBlock.FACING, Direction.EAST), bell);
-        Mob skeleton = helper.spawn(EntityType.SKELETON, new BlockPos(4, 1, 2));
+        Mob skeleton = helper.spawn(net.minecraft.world.entity.EntityTypes.SKELETON, new BlockPos(4, 1, 2));
         Vec3 c = helper.absoluteVec(new Vec3(1.5D, 2.5D, 2.5D));
         double before = skeleton.position().distanceTo(c);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -530,11 +530,11 @@ final class WeekTests {
 
     private static void baseBonus(GameTestHelper helper) {
         BlockPos stand = new BlockPos(3, 2, 3);
-        helper.setBlock(stand.below(), Blocks.COPPER_BLOCK);
+        helper.setBlock(stand.below(), net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("copper_block")));
         BellMountBlockEntity be = mount(helper, stand, CampanileRegistry.IRON_BELL_STAND.get().defaultBlockState(),
                 tunedBell(CampanileRegistry.GOLD_HANDBELL.get(), "undead", 0));
         helper.assertTrue(Math.abs(be.reach() - 12.0D) < 1.0E-6D, "copper base reach is " + be.reach());
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.5D + 11.5D, 3.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.5D + 11.5D, 3.5D));
         be.handRing(helper.getLevel(), null);
         helper.assertTrue(zombie.hasEffect(MobEffects.WEAKNESS), "the bonus reach missed a zombie at 11.5");
         zombie.removeAllEffects();
@@ -552,7 +552,7 @@ final class WeekTests {
         helper.setBlock(stand.below(), Blocks.STONE);
         BellMountBlockEntity be = mount(helper, stand, CampanileRegistry.IRON_BELL_STAND.get().defaultBlockState(),
                 tunedBell(CampanileRegistry.IRON_HANDBELL.get(), "undead", 5));
-        helper.spawn(EntityType.ZOMBIE, new BlockPos(5, 1, 3));
+        helper.spawn(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(5, 1, 3));
         BlockPos power = stand.east();
         for (int t = 0; t < 40; t += 5) {
             int at = t;
@@ -580,7 +580,7 @@ final class WeekTests {
         Ring.Mods fm = BellParts.shape(felt, 10.0D).mods();
         helper.assertTrue(Math.abs(BellParts.shape(felt, 10.0D).radius() - 7.0D) < 1.0E-6D, "felt reach is not 0.7x");
         helper.assertTrue(Math.abs(BellParts.shape(felt, 3.0D).radius() - 3.0D) < 1.0E-6D, "felt cut a short reach");
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(1.5D, 2.0D, 1.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(1.5D, 2.0D, 1.5D));
         new TuneAction.Pacify(30.0D).apply(zombie, new Ring.Context(level, c, null, 8.0D, 1.0D, null, null));
         int base = zombie.getEffect(CampanileRegistry.LULLED).getDuration();
         zombie.removeAllEffects();
@@ -639,7 +639,7 @@ final class WeekTests {
 
     // ------------------------------------------------------------ week 3
     private static Wolf pet(GameTestHelper helper, Player owner, Vec3 at) {
-        Wolf wolf = helper.spawn(EntityType.WOLF, at);
+        Wolf wolf = helper.spawn(net.minecraft.world.entity.EntityTypes.WOLF, at);
         wolf.tame(owner);
         return wolf;
     }
@@ -686,7 +686,7 @@ final class WeekTests {
     private static void hearthHealCap(GameTestHelper helper) {
         HearthRule rule = HearthRule.of(new ItemStack(CampanileRegistry.HEARTH_BELL.get()));
         helper.assertTrue(rule != null, "no hearth rule for the hearthbell");
-        Mob villager = still(helper, EntityType.VILLAGER, new Vec3(2.5D, 1.0D, 2.5D));
+        Mob villager = still(helper, net.minecraft.world.entity.EntityTypes.VILLAGER, new Vec3(2.5D, 1.0D, 2.5D));
         long now = helper.getLevel().getGameTime();
         helper.assertTrue(rule.heal(villager, now), "the first heal was refused");
         helper.assertTrue(villager.getEffect(MobEffects.REGENERATION).getDuration() == rule.healTicks(),
@@ -738,8 +738,8 @@ final class WeekTests {
         helper.assertTrue(Math.abs(s.mods().discord() - 1.25D) < 1.0E-6D, "brazed Discord is x" + s.mods().discord());
         double rad = 10.0D * com.oculifelis.campanile.bell.TuneRules.get().stageRadius()[0];
         Vec3 c = helper.absoluteVec(new Vec3(3.5D, 2.0D, 3.5D));
-        Mob far = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.0D + rad * 0.9D, 3.5D));
-        Mob near = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.0D + rad * 0.7D, 3.5D));
+        Mob far = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.0D + rad * 0.9D, 3.5D));
+        Mob near = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.0D + rad * 0.7D, 3.5D));
         Ring.ringStack(helper.getLevel(), c, null, 10.0D, 1.0D, bell, Campanile.id("bell.iron"), 1.0F);
         helper.assertTrue(!far.hasEffect(MobEffects.WEAKNESS), "the brazed ring reached 0.9x");
         helper.assertTrue(near.hasEffect(MobEffects.WEAKNESS), "the brazed ring missed 0.7x");
@@ -756,7 +756,7 @@ final class WeekTests {
         BrazingRule.mend(bell);
         helper.assertTrue(bell.get(CampanileRegistry.TUNING.get()).rung() == r.trueAt(), "the mend kept a perfect rung count");
         bell.set(CampanileRegistry.TUNING.get(), withRung(bell.get(CampanileRegistry.TUNING.get()), r.trueAt() - 1));
-        still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 3.0D, 3.5D));
+        still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 3.0D, 3.5D));
         Vec3 c = helper.absoluteVec(new Vec3(3.5D, 2.0D, 3.5D));
         for (int i = 0; i < r.perfectAt() + 2; i++) {
             Ring.ringStack(helper.getLevel(), c, null, 10.0D, 1.0D, bell, Campanile.id("bell.iron"), 1.0F);
@@ -780,7 +780,7 @@ final class WeekTests {
     }
 
     private static int discordTicks(GameTestHelper helper, ItemStack bell, double x) {
-        Mob z = still(helper, EntityType.ZOMBIE, new Vec3(x, 2.0D, 1.5D));
+        Mob z = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(x, 2.0D, 1.5D));
         z.getAttribute(com.fundamentum.damage.Elements.FIRE.resistance()).setBaseValue(0.5D);
         Ring.ringStack(helper.getLevel(), helper.absoluteVec(new Vec3(x, 2.0D, 1.5D)), null, 1.5D, 1.0D, bell,
                 Campanile.id("bell.iron"), 1.0F);
@@ -970,9 +970,9 @@ final class WeekTests {
     private static void knellLull(GameTestHelper helper) {
         com.oculifelis.campanile.block.IronKnellBlockEntity be = knell(helper);
         net.minecraft.world.entity.monster.skeleton.Skeleton skeleton =
-                helper.spawn(net.minecraft.world.entity.EntityType.SKELETON, new BlockPos(7, 1, 1));
+                helper.spawn(net.minecraft.world.entity.EntityTypes.SKELETON, new BlockPos(7, 1, 1));
         net.minecraft.world.entity.animal.cow.Cow cow =
-                helper.spawn(net.minecraft.world.entity.EntityType.COW, new BlockPos(7, 1, 7));
+                helper.spawn(net.minecraft.world.entity.EntityTypes.COW, new BlockPos(7, 1, 7));
         skeleton.setTarget(cow);
         helper.assertTrue(skeleton.getTarget() == cow, "the skeleton never took its target");
         helper.assertTrue(be.toll(helper.getLevel(), null, false), "the knell did not toll");
@@ -1004,7 +1004,7 @@ final class WeekTests {
     private static void knellBoss(GameTestHelper helper) {
         com.oculifelis.campanile.block.IronKnellBlockEntity be = knell(helper);
         net.minecraft.world.entity.boss.wither.WitherBoss wither =
-                helper.spawn(net.minecraft.world.entity.EntityType.WITHER, new BlockPos(5, 1, 5));
+                helper.spawn(net.minecraft.world.entity.EntityTypes.WITHER, new BlockPos(5, 1, 5));
         wither.setNoAi(true);
         helper.assertTrue(be.toll(helper.getLevel(), null, false), "the knell did not toll");
         helper.assertTrue(!wither.hasEffect(CampanileRegistry.LULLED), "the wither was lulled");
@@ -1066,9 +1066,9 @@ final class WeekTests {
     private static void dinnerTrading(GameTestHelper helper) {
         com.oculifelis.campanile.block.DinnerBellBlockEntity be = dinnerBell(helper, new BlockPos(1, 2, 1));
         net.minecraft.world.entity.npc.villager.Villager idle =
-                helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, new BlockPos(7, 1, 7));
+                helper.spawn(net.minecraft.world.entity.EntityTypes.VILLAGER, new BlockPos(7, 1, 7));
         net.minecraft.world.entity.npc.villager.Villager busy =
-                helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, new BlockPos(7, 1, 3));
+                helper.spawn(net.minecraft.world.entity.EntityTypes.VILLAGER, new BlockPos(7, 1, 3));
         busy.setTradingPlayer(helper.makeMockPlayer(GameType.SURVIVAL));
         helper.assertTrue(be.ring(helper.getLevel()), "the bell did not ring");
         helper.assertTrue(be.rallied.contains(idle), "the idle villager was not called");
@@ -1093,8 +1093,8 @@ final class WeekTests {
         BlockPos stand = new BlockPos(3, 2, 3);
         BellMountBlockEntity be = boardStand(helper, stand);
         double reach = be.reach() * com.oculifelis.campanile.bell.Soundboard.get().forwardMult();
-        Mob ahead = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.5D, 3.5D - (reach - 1.0D)));
-        Mob behind = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.5D, 6.5D));
+        Mob ahead = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.5D, 3.5D - (reach - 1.0D)));
+        Mob behind = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.5D, 6.5D));
         helper.assertTrue(be.handRing(helper.getLevel(), null), "the stand did not ring");
         helper.assertTrue(ahead.hasEffect(MobEffects.WEAKNESS), "the cone missed a zombie " + (reach - 1.0D) + " ahead");
         helper.assertTrue(!behind.hasEffect(MobEffects.WEAKNESS), "a zombie behind the board was reached");
@@ -1107,8 +1107,8 @@ final class WeekTests {
         helper.setBlock(stand.east(), CampanileRegistry.RESONANCE_SOUNDBOARD.get().defaultBlockState()
                 .setValue(com.oculifelis.campanile.block.ResonanceSoundboardBlock.FACING, Direction.WEST));
         double reach = be.reach() * com.oculifelis.campanile.bell.Soundboard.get().forwardMult();
-        Mob inside = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.5D, 3.5D - (reach - 0.5D)));
-        Mob past = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.5D, 3.5D - (reach + 1.5D)));
+        Mob inside = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.5D, 3.5D - (reach - 0.5D)));
+        Mob past = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.5D, 3.5D - (reach + 1.5D)));
         helper.assertTrue(be.handRing(helper.getLevel(), null), "the stand did not ring");
         helper.assertTrue(inside.hasEffect(MobEffects.WEAKNESS), "one board's reach was not given");
         helper.assertTrue(!past.hasEffect(MobEffects.WEAKNESS), "two boards stacked past one board's reach");
@@ -1118,8 +1118,8 @@ final class WeekTests {
     private static void boardLateral(GameTestHelper helper) {
         BlockPos stand = new BlockPos(3, 2, 3);
         BellMountBlockEntity be = boardStand(helper, stand);
-        Mob side = still(helper, EntityType.ZOMBIE, new Vec3(11.5D, 2.5D, 3.5D));
-        Mob ahead = still(helper, EntityType.ZOMBIE, new Vec3(3.5D, 2.5D, -4.5D));
+        Mob side = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(11.5D, 2.5D, 3.5D));
+        Mob ahead = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(3.5D, 2.5D, -4.5D));
         helper.assertTrue(be.handRing(helper.getLevel(), null), "the stand did not ring");
         helper.assertTrue(ahead.hasEffect(MobEffects.WEAKNESS), "the cone missed a zombie 8 ahead");
         helper.assertTrue(!side.hasEffect(MobEffects.WEAKNESS), "a zombie 8 to the side was reached");
@@ -1245,7 +1245,7 @@ final class WeekTests {
     }
 
     private static Mob fireTarget(GameTestHelper helper, Vec3 at) {
-        Mob z = still(helper, EntityType.ZOMBIE, at);
+        Mob z = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, at);
         z.getAttribute(com.fundamentum.damage.Elements.FIRE.resistance()).setBaseValue(0.5D);
         return z;
     }
@@ -1313,7 +1313,7 @@ final class WeekTests {
 
     private static void censerParry(GameTestHelper helper) {
         Player player = censerWearer(helper);
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(4.5D, 2.0D, 4.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(4.5D, 2.0D, 4.5D));
         ItemStack bell = censer(Campanile.id("undead"));
         int n = com.oculifelis.campanile.bell.Censer.parried(helper.getLevel(), player, 4.0F, java.util.List.of(bell));
         helper.assertTrue(n == 1, "the parry reached " + n + " mobs, wanted 1");
@@ -1326,7 +1326,7 @@ final class WeekTests {
 
     private static void censerCooldown(GameTestHelper helper) {
         Player player = censerWearer(helper);
-        still(helper, EntityType.ZOMBIE, new Vec3(4.5D, 2.0D, 4.5D));
+        still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(4.5D, 2.0D, 4.5D));
         ItemStack bell = censer(Campanile.id("undead"));
         java.util.List<ItemStack> worn = java.util.List.of(bell);
         com.oculifelis.campanile.bell.Censer.parried(helper.getLevel(), player, 4.0F, worn);
@@ -1343,7 +1343,7 @@ final class WeekTests {
 
     private static void censerZero(GameTestHelper helper) {
         Player player = censerWearer(helper);
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(4.5D, 2.0D, 4.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(4.5D, 2.0D, 4.5D));
         ItemStack bell = censer(Campanile.id("undead"));
         int n = com.oculifelis.campanile.bell.Censer.parried(helper.getLevel(), player, 0.0F, java.util.List.of(bell));
         helper.assertTrue(n == 0 && !zombie.hasEffect(CampanileRegistry.LULLED), "a zero-damage block rang the bell");
@@ -1494,9 +1494,9 @@ final class WeekTests {
     }
 
     private static void spiritReveal(GameTestHelper helper) {
-        Mob witch = still(helper, EntityType.WITCH, new Vec3(8.5D, 2.0D, 1.5D));
+        Mob witch = still(helper, net.minecraft.world.entity.EntityTypes.WITCH, new Vec3(8.5D, 2.0D, 1.5D));
         witch.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.INVISIBILITY, 400));
-        Mob far = still(helper, EntityType.WITCH, new Vec3(0.5D, 2.0D, 15.5D));
+        Mob far = still(helper, net.minecraft.world.entity.EntityTypes.WITCH, new Vec3(0.5D, 2.0D, 15.5D));
         far.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.INVISIBILITY, 400));
         ringSpirit(helper, new Vec3(0.5D, 2.0D, 1.5D));
         var glow = witch.getEffect(MobEffects.GLOWING);
@@ -1507,8 +1507,8 @@ final class WeekTests {
     }
 
     private static void spiritLull(GameTestHelper helper) {
-        Mob blaze = still(helper, EntityType.BLAZE, new Vec3(5.5D, 2.0D, 1.5D));
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(5.5D, 2.0D, 3.5D));
+        Mob blaze = still(helper, net.minecraft.world.entity.EntityTypes.BLAZE, new Vec3(5.5D, 2.0D, 1.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(5.5D, 2.0D, 3.5D));
         ringSpirit(helper, new Vec3(0.5D, 2.0D, 1.5D));
         var lull = blaze.getEffect(CampanileRegistry.LULLED);
         helper.assertTrue(lull != null && lull.getDuration() > 100, "a blaze was not lulled for 120 ticks");
@@ -1521,7 +1521,7 @@ final class WeekTests {
         listenForSpiritBell();
         BlockPos heart = helper.absolutePos(new BlockPos(2, 2, 2));
         SPIRIT_ROOMS.put(heart, Long.MIN_VALUE / 2);
-        Mob blaze = still(helper, EntityType.BLAZE, new Vec3(4.5D, 2.0D, 2.5D));
+        Mob blaze = still(helper, net.minecraft.world.entity.EntityTypes.BLAZE, new Vec3(4.5D, 2.0D, 2.5D));
         int first = ringSpirit(helper, new Vec3(1.5D, 2.0D, 1.5D));
         helper.assertTrue(first == 1 && !blaze.hasEffect(CampanileRegistry.LULLED),
                 "a nearby spirit room did not take the first ring");
@@ -1565,7 +1565,7 @@ final class WeekTests {
     private static void strike(GameTestHelper helper, Vec3 relative) {
         ServerLevel level = helper.getLevel();
         net.minecraft.world.entity.LightningBolt bolt =
-                new net.minecraft.world.entity.LightningBolt(EntityType.LIGHTNING_BOLT, level);
+                new net.minecraft.world.entity.LightningBolt(net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT, level);
         Vec3 at = helper.absoluteVec(relative);
         bolt.setPos(at.x, at.y, at.z);
         bolt.setVisualOnly(true);
@@ -1579,8 +1579,8 @@ final class WeekTests {
 
     private static void stormLightning(GameTestHelper helper) {
         BlockPos bell = hangStormBell(helper);
-        Mob pig = still(helper, EntityType.PIG, new Vec3(4.5D, 2.0D, 2.5D));
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(1.5D, 2.0D, 4.5D));
+        Mob pig = still(helper, net.minecraft.world.entity.EntityTypes.PIG, new Vec3(4.5D, 2.0D, 2.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(1.5D, 2.0D, 4.5D));
         helper.runAfterDelay(2, () -> {
             strike(helper, new Vec3(14.5D, 2.0D, 2.5D));
             helper.runAfterDelay(2, () -> {
@@ -1597,7 +1597,7 @@ final class WeekTests {
 
     private static void stormManual(GameTestHelper helper) {
         BlockPos bell = hangStormBell(helper);
-        Mob zombie = still(helper, EntityType.ZOMBIE, new Vec3(1.5D, 2.0D, 4.5D));
+        Mob zombie = still(helper, net.minecraft.world.entity.EntityTypes.ZOMBIE, new Vec3(1.5D, 2.0D, 4.5D));
         helper.runAfterDelay(2, () -> {
             helper.getLevel().getBlockEntity(bell, CampanileRegistry.STORM_BELL_BE.get())
                     .ifPresent(be -> be.ring(helper.getLevel(), null));

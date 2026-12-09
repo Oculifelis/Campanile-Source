@@ -59,7 +59,7 @@ public class IronKnellBlockEntity extends BlockEntity {
         }
         lastToll = now;
         setChanged();
-        Vec3 c = worldPosition.getCenter();
+        Vec3 c = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
         level.playSound(null, worldPosition, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2.0F, 0.5F);
         level.sendParticles(ParticleTypes.SMOKE, c.x, c.y - 0.3D, c.z, 12, 0.3D, 0.2D, 0.3D, 0.01D);
         Ring.Cone cone = com.oculifelis.campanile.bell.Soundboard.cone(level, worldPosition);

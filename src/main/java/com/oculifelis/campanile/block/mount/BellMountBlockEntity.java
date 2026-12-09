@@ -113,7 +113,7 @@ public class BellMountBlockEntity extends BlockEntity implements com.oculifelis.
     private void ring(ServerLevel level, @Nullable LivingEntity ringer, Bell b, Ring.Mods mods) {
         rings++;
         com.oculifelis.campanile.bell.Soundboard.ringVoid(level, worldPosition, m -> Ring.ringStack(level,
-                worldPosition.getCenter(), ringer, (b.radius() + baseBonus()) * m, b.strength(), bell,
+                net.minecraft.world.phys.Vec3.atCenterOf(worldPosition), ringer, (b.radius() + baseBonus()) * m, b.strength(), bell,
                 b.sound(), b.pitch(), mods));
         changed();
     }

@@ -104,7 +104,7 @@ public record Echo(int minBricks, int brickReach, double catchRadius, int delay,
             if (!level.getBlockState(p).is(CampanileRegistry.ECHO_KEYSTONE.get())) {
                 continue;
             }
-            Vec3 kc = p.getCenter();
+            Vec3 kc = net.minecraft.world.phys.Vec3.atCenterOf(p);
             if (kc.distanceToSqr(center) > r2 || !(level.getBlockEntity(p) instanceof EchoKeystoneBlockEntity be)) {
                 continue;
             }

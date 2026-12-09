@@ -177,7 +177,7 @@ public class GrandBelfryCrownBlockEntity extends BlockEntity {
             ready[channel] = now + rule.minCooldown();
             lastChannel = channel;
             conducted++;
-            Vec3 c = worldPosition.getCenter();
+            Vec3 c = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
             level.sendParticles(ParticleTypes.NOTE, c.x, c.y + 0.7D, c.z, 2, 0.2D, 0.1D, 0.2D, (channel + 1) / 4.0D);
             setChanged();
         }

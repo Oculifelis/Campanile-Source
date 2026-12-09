@@ -84,7 +84,7 @@ public class EchoKeystoneBlockEntity extends BlockEntity {
             return false;
         });
         for (Pending p : due) {
-            Vec3 c = pos.getCenter();
+            Vec3 c = net.minecraft.world.phys.Vec3.atCenterOf(pos);
             server.sendParticles(ParticleTypes.NOTE, c.x, c.y - 0.6D, c.z, 3, 0.3D, 0.1D, 0.3D, 0.5D);
             p.replay().run();
             be.fired++;

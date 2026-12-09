@@ -68,7 +68,7 @@ public sealed interface TuneAction permits TuneAction.Push, TuneAction.Call, Tun
                 dz = mob.getRandom().nextDouble() - 0.5D;
             }
             mob.knockback(distance * 0.3D * ctx.strength() * ctx.mods().push() * Tidebell.aquaticFactor(mob),
-                    dx, dz);
+                    dx, dz, mob.damageSources().generic(), 0.0F);
             mob.hurtMarked = true;
         }
     }

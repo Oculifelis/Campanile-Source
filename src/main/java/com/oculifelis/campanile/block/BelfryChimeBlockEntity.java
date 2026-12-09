@@ -8,6 +8,7 @@ import com.oculifelis.campanile.bell.Tuning;
 import com.oculifelis.campanile.bell.Tunings;
 import com.oculifelis.campanile.bell.Ring;
 import com.oculifelis.campanile.item.HandbellItem;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -138,7 +139,7 @@ public class BelfryChimeBlockEntity extends BlockEntity {
         lastRing = now;
         setChanged();
         com.oculifelis.campanile.bell.Soundboard.ringVoid(level, worldPosition, m -> Ring.ringStack(level,
-                worldPosition.getCenter(), ringer, b.radius() * b.chimeMultiplier() * m, b.strength(), bell,
+                Vec3.atCenterOf(worldPosition), ringer, b.radius() * b.chimeMultiplier() * m, b.strength(), bell,
                 b.sound(), b.pitch() * (waxed ? WAXED_PITCH : 1.0F)));
         return true;
     }
