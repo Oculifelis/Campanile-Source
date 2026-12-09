@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "fundamentum:guide_book",
+    "components": {
+      "fundamentum:guide_book": "campanile:notes"
+    }
+  }
+}

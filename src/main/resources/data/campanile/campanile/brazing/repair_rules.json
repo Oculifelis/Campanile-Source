@@ -1,0 +1,15 @@
+{
+  "flux_ingredient": {
+    "item": "campanile:brazing_flux"
+  },
+  "solder_ingredient": {
+    "item": "campanile:solder_wire"
+  },
+  "radius_multiplier": 0.85,
+  "discord_duration_multiplier": 1.25,
+  "max_ring_in_stage": "rung_in",
+  "allow_rebrazing": false,
+  "repair_hammer_durability_cost": 4,
+  "cracked_radius_multiplier": 0.7,
+  "undertone_pitch": 0.5
+}

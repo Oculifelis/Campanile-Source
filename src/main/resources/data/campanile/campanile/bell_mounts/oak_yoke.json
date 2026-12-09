@@ -1,0 +1,7 @@
+{
+  "block": "campanile:oak_yoke",
+  "accepts_tag": "campanile:handbells",
+  "range_bonus_blocks": 0,
+  "redstone_cooldown_ticks": 20,
+  "grants_ring_in_xp": false
+}

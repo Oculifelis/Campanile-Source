@@ -38,8 +38,22 @@ public sealed interface TuneAction permits TuneAction.Push, TuneAction.Call, Tun
         };
     }
 
+    /** Whether the ring's tassel drone sounds this element. */
+    static boolean drones(Elements.Element e, Ring.Context ctx) {
+        Identifier d = ctx.mods().drone();
+        if (d == null) {
+            return false;
+        }
+        Elements.Element de = Elements.get(d);
+        return de != null && e.isA(de);
+    }
+
     private static int ticks(double seconds, Ring.Context ctx) {
-        return Math.max(1, (int) Math.round(seconds * 20.0D * ctx.strength()));
+        return ticks(seconds, ctx, 1.0D);
+    }
+
+    private static int ticks(double seconds, Ring.Context ctx, double mult) {
+        return Math.max(1, (int) Math.round(seconds * 20.0D * ctx.strength() * mult));
     }
 
     /** Knocks the mob away from the bell. */
@@ -53,7 +67,8 @@ public sealed interface TuneAction permits TuneAction.Push, TuneAction.Call, Tun
                 dx = mob.getRandom().nextDouble() - 0.5D;
                 dz = mob.getRandom().nextDouble() - 0.5D;
             }
-            mob.knockback(distance * 0.3D * ctx.strength(), dx, dz);
+            mob.knockback(distance * 0.3D * ctx.strength() * ctx.mods().push() * Tidebell.aquaticFactor(mob),
+                    dx, dz);
             mob.hurtMarked = true;
         }
     }
@@ -62,7 +77,10 @@ public sealed interface TuneAction permits TuneAction.Push, TuneAction.Call, Tun
     record Call(double speed) implements TuneAction {
         @Override
         public void apply(Mob mob, Ring.Context ctx) {
-            Vec3 to = ctx.ringer() != null ? ctx.ringer().position() : ctx.center();
+            Vec3 to = ShepherdCollar.musterFor(mob, ctx.center());
+            if (to == null) {
+                to = ctx.ringer() != null ? ctx.ringer().position() : ctx.center();
+            }
             mob.getNavigation().moveTo(to.x, to.y, to.z, speed);
         }
     }
@@ -75,7 +93,8 @@ public sealed interface TuneAction permits TuneAction.Push, TuneAction.Call, Tun
                 neutral.stopBeingAngry();
             }
             mob.setTarget(null);
-            mob.addEffect(new MobEffectInstance(CampanileRegistry.LULLED, ticks(seconds, ctx)), ctx.ringer());
+            mob.addEffect(new MobEffectInstance(CampanileRegistry.LULLED, ticks(seconds, ctx, ctx.mods().lulled())),
+                    ctx.ringer());
         }
     }
 
@@ -84,7 +103,8 @@ public sealed interface TuneAction permits TuneAction.Push, TuneAction.Call, Tun
         @Override
         public void apply(Mob mob, Ring.Context ctx) {
             BuiltInRegistries.MOB_EFFECT.get(effect).ifPresent((Holder<MobEffect> h) ->
-                    mob.addEffect(new MobEffectInstance(h, ticks(seconds, ctx), amplifier), ctx.ringer()));
+                    mob.addEffect(new MobEffectInstance(h, ticks(seconds, ctx, ctx.mods().effect()), amplifier),
+                            ctx.ringer()));
         }
     }
 
@@ -100,9 +120,10 @@ public sealed interface TuneAction permits TuneAction.Push, TuneAction.Call, Tun
                 return;
             }
             List<ElementAuras.Aura> drop = new ArrayList<>();
+            int strip = ctx.mods().strip() + (drones(e, ctx) ? 1 : 0);
             for (ElementAuras.Aura aura : ElementAuras.get(mob)) {
                 Elements.Element ae = aura.element().element();
-                if (ae != null && ae.isA(e)) {
+                if (ae != null && (ae.isA(e) || strip > 0 && e.isA(ae))) {
                     drop.add(aura);
                 }
             }
@@ -121,7 +142,8 @@ public sealed interface TuneAction permits TuneAction.Push, TuneAction.Call, Tun
             }
             Elements.Element e = et.resolve();
             if (e != null && Tuning.ElementTarget.resistance(mob, e) > 0.0D) {
-                mob.addEffect(new MobEffectInstance(CampanileRegistry.DISCORD, ticks(seconds, ctx)), ctx.ringer());
+                int t = ticks(seconds, ctx, ctx.mods().discord()) + (drones(e, ctx) ? ctx.mods().droneTicks() : 0);
+                mob.addEffect(new MobEffectInstance(CampanileRegistry.DISCORD, t), ctx.ringer());
             }
         }
     }

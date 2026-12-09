@@ -1,0 +1,12 @@
+{
+  "item": "campanile:bone_clapper",
+  "range_multiplier": 1.0,
+  "range_flat_bonus": 3.0,
+  "lulled_duration_multiplier": 0.75,
+  "discord_duration_multiplier": 1.0,
+  "cooldown_delta_ticks": 0,
+  "suppresses_vibrations": false,
+  "pitch_shift_semitones": 0.0,
+  "knockback_multiplier": 1.2,
+  "extra_wear": 1
+}

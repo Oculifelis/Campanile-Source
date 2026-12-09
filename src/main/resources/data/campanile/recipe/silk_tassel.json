@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SWS",
+    "S S"
+  ],
+  "key": {
+    "S": "#c:strings",
+    "W": "#minecraft:wool"
+  },
+  "result": {
+    "id": "campanile:silk_tassel",
+    "count": 2
+  }
+}

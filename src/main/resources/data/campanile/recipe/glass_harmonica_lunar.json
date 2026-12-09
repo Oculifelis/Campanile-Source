@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "perigee"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GGG",
+    "GCG",
+    "PPP"
+  ],
+  "key": {
+    "G": "perigee:brine_etched_glass",
+    "C": "minecraft:copper_nugget",
+    "P": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "campanile:glass_harmonica",
+    "count": 1,
+    "components": {
+      "campanile:lunar_blown": true
+    }
+  }
+}

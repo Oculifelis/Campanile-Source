@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SC",
+    "CS"
+  ],
+  "key": {
+    "S": "minecraft:stone_bricks",
+    "C": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "campanile:echo_vault_brick",
+    "count": 4
+  }
+}

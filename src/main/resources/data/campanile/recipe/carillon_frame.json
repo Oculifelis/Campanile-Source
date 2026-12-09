@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PRP",
+    "Y Y",
+    "PBP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "R": "campanile:reed_strip",
+    "Y": "campanile:oak_yoke",
+    "B": "minecraft:iron_bars"
+  },
+  "result": {
+    "id": "campanile:carillon_frame",
+    "count": 1
+  }
+}

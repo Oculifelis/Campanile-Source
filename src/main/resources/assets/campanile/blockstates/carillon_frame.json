@@ -1,0 +1,41 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "campanile:block/carillon_frame"
+      }
+    },
+    {
+      "when": {
+        "bells": "1|2|3|4"
+      },
+      "apply": {
+        "model": "campanile:block/carillon_bell_0"
+      }
+    },
+    {
+      "when": {
+        "bells": "2|3|4"
+      },
+      "apply": {
+        "model": "campanile:block/carillon_bell_1"
+      }
+    },
+    {
+      "when": {
+        "bells": "3|4"
+      },
+      "apply": {
+        "model": "campanile:block/carillon_bell_2"
+      }
+    },
+    {
+      "when": {
+        "bells": "4"
+      },
+      "apply": {
+        "model": "campanile:block/carillon_bell_3"
+      }
+    }
+  ]
+}

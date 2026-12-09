@@ -1,0 +1,11 @@
+{
+  "item": "campanile:quartz_clapper",
+  "range_multiplier": 1.0,
+  "range_flat_bonus": 0.0,
+  "lulled_duration_multiplier": 1.0,
+  "discord_duration_multiplier": 1.4,
+  "cooldown_delta_ticks": 10,
+  "suppresses_vibrations": false,
+  "pitch_shift_semitones": 1.5,
+  "strip_tiers": 1
+}

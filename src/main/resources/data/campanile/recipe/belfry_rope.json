@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "S": "#campanile:rope_materials"
+  },
+  "result": {
+    "id": "campanile:belfry_rope",
+    "count": 6
+  }
+}

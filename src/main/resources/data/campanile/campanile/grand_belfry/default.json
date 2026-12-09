@@ -1,0 +1,11 @@
+{
+  "conduct_radius_blocks": 24,
+  "max_bell_channels": 4,
+  "min_channel_trigger_cooldown_ticks": 20,
+  "max_cross_mod_signal_sources": 3,
+  "grants_ring_in_xp": false,
+  "perigee_dusk_tick": 12500,
+  "perigee_zenith_tick": 18000,
+  "special_moon_channel": 3,
+  "fulgurum_reaction_channel": 4
+}

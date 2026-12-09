@@ -1,0 +1,35 @@
+{
+  "cooldown_reduction_ticks": 3,
+  "min_cooldown_ticks": 15,
+  "salted_discord_bonus_ticks": 20,
+  "vanilla_reagent_discord_bonus_ticks": 10,
+  "proxy_reagents": {
+    "fundamentum:fire": {
+      "item": "minecraft:blaze_powder"
+    },
+    "fundamentum:ice": {
+      "item": "minecraft:snowball"
+    },
+    "fundamentum:electric": {
+      "item": "minecraft:redstone"
+    },
+    "fundamentum:water": {
+      "item": "minecraft:prismarine_crystals"
+    }
+  },
+  "salt_item": "fulgurum:reaction_salt",
+  "salt_reaction_component": "fulgurum:reaction_id",
+  "reaction_elements": {
+    "fundamentum:blight": "fundamentum:shadow",
+    "fundamentum:detonate": "fundamentum:fire",
+    "fundamentum:electrocute": "fundamentum:electric",
+    "fundamentum:freeze": "fundamentum:ice",
+    "fundamentum:melt": "fundamentum:fire",
+    "fundamentum:overload": "fundamentum:fire",
+    "fundamentum:quench": "fundamentum:ice",
+    "fundamentum:shatter": "fundamentum:ice",
+    "fundamentum:smother": "fundamentum:water",
+    "fundamentum:soul_rend": "fundamentum:soul_fire",
+    "fundamentum:vaporize": "fundamentum:fire"
+  }
+}

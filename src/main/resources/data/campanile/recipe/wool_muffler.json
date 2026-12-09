@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " W ",
+    "SWS",
+    " W "
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "S": "campanile:waxed_cord"
+  },
+  "result": {
+    "id": "campanile:wool_muffler",
+    "count": 2
+  }
+}

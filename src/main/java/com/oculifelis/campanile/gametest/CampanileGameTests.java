@@ -1,6 +1,7 @@
 package com.oculifelis.campanile.gametest;
 
 import com.fundamentum.damage.Elements;
+import com.fundamentum.system.Systems;
 import com.oculifelis.campanile.Campanile;
 import com.oculifelis.campanile.CampanileRegistry;
 import com.oculifelis.campanile.bell.BellTune;
@@ -60,6 +61,7 @@ public final class CampanileGameTests {
         TESTS.put("push_moves_mobs_away", CampanileGameTests::push);
         TESTS.put("bosses_and_pets_are_exempt", CampanileGameTests::exempt);
         TESTS.put("discord_lowers_element_resistance", CampanileGameTests::discord);
+        TESTS.put("elements_system_is_on", CampanileGameTests::elementsOn);
         TESTS.put("every_element_has_a_tuning", CampanileGameTests::elementDefaults);
         TESTS.put("anvil_tunes_with_reagent", CampanileGameTests::anvil);
         TESTS.put("anvil_adds_chord_voices", CampanileGameTests::chord);
@@ -68,6 +70,10 @@ public final class CampanileGameTests {
         TESTS.put("true_notes_ring_stronger_and_ring_in", CampanileGameTests::ringIn);
         TESTS.put("chime_rings_on_redstone_pulse", CampanileGameTests::chimeRedstone);
         TESTS.put("chime_needs_a_block_above", CampanileGameTests::chimeSupport);
+        TESTS.put("warding_chime_rings_for_its_tuning", CampanileGameTests::chimeWard);
+        TESTS.put("storm_ring_leaves_electric_aura", CampanileGameTests::stormAura);
+        TESTS.put("discord_strengthens_reactions", CampanileGameTests::discordReaction);
+        WeekTests.addAll(TESTS);
     }
 
     public static void init(IEventBus bus) {
@@ -76,13 +82,24 @@ public final class CampanileGameTests {
         bus.addListener(CampanileGameTests::onRegister);
     }
 
+    private static final java.util.Set<String> SOLO = java.util.Set.of("felt_clapper_quiet_and_long_lull",
+            "echo_half_strength_after_delay", "echo_needs_formed_vault", "echo_is_never_echoed",
+            "muffler_mute_silences_anklet", "spirit_bell_reveals_invisible", "spirit_bell_lulls_ethereal",
+            "spirit_bell_room_answers_once", "storm_bell_lightning_tolls_and_primes",
+            "storm_bell_clear_manual_skips_prime", "storm_bell_lightning_cooldown", "staff_cadence_distinct", "staff_same_tuning_no_cadence", "belfry_analog_channels", "belfry_feedback_guard", "belfry_perigee_zenith",
+            "link_beat_rings_lararium_channel", "link_phase_rings_moon_channel",
+            "link_gust_and_wind_rings_wind_channel", "link_absent_partner_does_nothing");
+
     private static void onRegister(RegisterGameTestsEvent event) {
         Holder<TestEnvironmentDefinition<?>> env =
                 event.registerEnvironment(Campanile.id("default"), new TestEnvironmentDefinition.AllOf(List.of()));
         for (String name : TESTS.keySet()) {
+            // Isolate sensors and belfry links from rings and level-wide signals sent by other tests.
+            Holder<TestEnvironmentDefinition<?>> e = SOLO.contains(name) ? event.registerEnvironment(
+                    Campanile.id("solo_" + name), new TestEnvironmentDefinition.AllOf(List.of())) : env;
             event.registerTest(Campanile.id(name), new FunctionGameTestInstance(
                     ResourceKey.create(Registries.TEST_FUNCTION, Campanile.id(name)),
-                    new TestData<>(env, Campanile.id("platform"), 120, 0, true)));
+                    new TestData<>(e, Campanile.id("platform"), 120, 0, true)));
         }
     }
 
@@ -156,6 +173,11 @@ public final class CampanileGameTests {
         zombie.addEffect(new MobEffectInstance(CampanileRegistry.DISCORD, 200, 0));
         double after = fire.getValue();
         helper.assertTrue(after < before - 0.2D, "discord changed fire resistance from " + before + " to " + after);
+        helper.succeed();
+    }
+
+    private static void elementsOn(GameTestHelper helper) {
+        helper.assertTrue(Systems.on(Systems.ELEMENTS), "Fundamentum elements system is off");
         helper.succeed();
     }
 
@@ -307,6 +329,54 @@ public final class CampanileGameTests {
             helper.assertTrue(!level.getBlockState(abs).getValue(BelfryChimeBlock.RINGING), "the chime kept ringing");
             helper.succeed();
         });
+    }
+
+    private static void stormAura(GameTestHelper helper) {
+        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        helper.assertTrue(com.fundamentum.element.ElementAuras.get(zombie).isEmpty(), "zombie started with an aura");
+        com.oculifelis.campanile.bell.SeriesTies.chargeStorm(zombie);
+        helper.assertTrue(com.fundamentum.element.ElementAuras.find(zombie,
+                        com.fundamentum.element.ElementRef.parse("fundamentum:electric")) != null,
+                "a storm ring left no electric aura");
+        helper.succeed();
+    }
+
+    private static void discordReaction(GameTestHelper helper) {
+        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        ServerLevel level = helper.getLevel();
+        com.fundamentum.element.ElementEvents.Reaction plain = net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
+                new com.fundamentum.element.ElementEvents.Reaction(Campanile.id("test"), null, zombie,
+                        level.damageSources().generic(), null, 10.0F, 0));
+        helper.assertTrue(Math.abs(plain.getAmount() - 10.0F) < 1.0E-3F, "a reaction changed without Discord");
+        zombie.addEffect(new MobEffectInstance(CampanileRegistry.DISCORD, 200, 1));
+        com.fundamentum.element.ElementEvents.Reaction hit = net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
+                new com.fundamentum.element.ElementEvents.Reaction(Campanile.id("test"), null, zombie,
+                        level.damageSources().generic(), null, 10.0F, 0));
+        helper.assertTrue(Math.abs(hit.getAmount() - 15.0F) < 1.0E-3F,
+                "Discord II should make a reaction hit half again harder, got " + hit.getAmount());
+        helper.succeed();
+    }
+
+    private static void chimeWard(GameTestHelper helper) {
+        BlockPos chime = new BlockPos(3, 3, 3);
+        helper.setBlock(chime.above(), Blocks.STONE);
+        helper.setBlock(chime, CampanileRegistry.BELFRY_CHIME.get());
+        ServerLevel level = helper.getLevel();
+        BlockPos abs = helper.absolutePos(chime);
+        BelfryChimeBlockEntity be = helper.getBlockEntity(chime, BelfryChimeBlockEntity.class);
+        ItemStack bell = new ItemStack(CampanileRegistry.IRON_HANDBELL.get());
+        bell.set(CampanileRegistry.TUNING.get(), new BellTune(List.of(Campanile.id("undead")), List.of(0, 0, 0), 0));
+        be.setBell(bell);
+        be.setCap(new ItemStack(net.minecraft.world.item.Items.OBSERVER));
+        level.setBlock(abs, level.getBlockState(abs).setValue(BelfryChimeBlock.HAS_BELL, true)
+                .setValue(BelfryChimeBlock.WARDED, true), 3);
+        helper.assertTrue(!be.sensesMob(level), "a warding chime sensed a mob with none near");
+        helper.spawn(EntityType.COW, new BlockPos(2, 1, 2));
+        helper.assertTrue(!be.sensesMob(level), "an undead chime sensed a cow");
+        helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 1, 4));
+        helper.assertTrue(be.sensesMob(level), "an undead chime missed a zombie");
+        helper.succeedWhen(() -> helper.assertTrue(level.getBlockState(abs).getValue(BelfryChimeBlock.RINGING),
+                "the warding chime did not ring by itself"));
     }
 
     private static void chimeSupport(GameTestHelper helper) {

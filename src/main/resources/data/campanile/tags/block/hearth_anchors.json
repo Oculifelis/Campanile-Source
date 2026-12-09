@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:campfire",
+    "minecraft:soul_campfire",
+    {
+      "id": "lararium:tallowsconce",
+      "required": false
+    },
+    {
+      "id": "fulgurum:warming_cairn",
+      "required": false
+    }
+  ]
+}

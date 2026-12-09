@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "campanile:blocks/grand_belfry_crown",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "campanile:grand_belfry_crown"
+        }
+      ]
+    }
+  ]
+}

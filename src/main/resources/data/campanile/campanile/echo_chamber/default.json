@@ -1,0 +1,14 @@
+{
+  "min_vault_bricks": 8,
+  "brick_reach_blocks": 3,
+  "catch_radius_blocks": 6.0,
+  "echo_delay_ticks": 25,
+  "echo_duration_multiplier": 0.5,
+  "echo_radius_multiplier": 0.8,
+  "echo_volume": 0.65,
+  "echo_pitch_multiplier": 1.06,
+  "keystone_cooldown_ticks": 40,
+  "allow_chained_echoes": false,
+  "max_chain": 3,
+  "storm_radius_multiplier": 0.75
+}

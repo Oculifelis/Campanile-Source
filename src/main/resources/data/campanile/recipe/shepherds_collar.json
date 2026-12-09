@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "LCL",
+    " N "
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "C": "minecraft:copper_ingot",
+    "N": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "campanile:shepherds_collar",
+    "count": 2
+  }
+}

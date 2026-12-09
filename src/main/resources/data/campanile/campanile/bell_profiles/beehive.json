@@ -1,0 +1,10 @@
+{
+  "id": "campanile:beehive",
+  "mold_item": "campanile:mold_beehive",
+  "range_multiplier": 0.85,
+  "cooldown_multiplier": 0.8,
+  "effect_duration_multiplier": 0.95,
+  "knockback_multiplier": 1.15,
+  "pitch_shift_semitones": 2.0,
+  "cast_ticks": 200
+}

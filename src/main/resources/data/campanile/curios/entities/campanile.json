@@ -4,6 +4,9 @@
   ],
   "slots": [
     "charm",
-    "feet"
+    "feet",
+    "belt",
+    "ring",
+    "hands"
   ]
 }

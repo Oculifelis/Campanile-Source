@@ -1,7 +1,9 @@
 package com.oculifelis.campanile;
 
+import com.fundamentum.system.Systems;
 import com.oculifelis.campanile.bell.Accessories;
 import com.oculifelis.campanile.bell.Bells;
+import com.oculifelis.campanile.bell.SeriesTies;
 import com.oculifelis.campanile.bell.TuneRules;
 import com.oculifelis.campanile.bell.Tunings;
 import com.oculifelis.campanile.compat.CampanileViews;
@@ -21,13 +23,16 @@ public class Campanile {
     public static final String MOD_ID = "campanile";
 
     public Campanile(IEventBus modBus) {
+        Systems.use(Systems.ELEMENTS);
         CampanileRegistry.register(modBus);
         Bells.init();
         Tunings.init();
         TuneRules.init();
         Accessories.init();
+        SeriesTies.init();
         CampanileEvents.init();
         CampanileViews.init();
+        CampanileContent.init(modBus);
         CampanileGameTests.init(modBus);
     }
 

@@ -1,6 +1,7 @@
 package com.oculifelis.campanile.block;
 
 import com.mojang.serialization.MapCodec;
+import com.oculifelis.campanile.CampanileRegistry;
 import com.oculifelis.campanile.item.HandbellItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,6 +21,8 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -33,19 +36,21 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Hangs under a block and holds one handbell. A redstone pulse or a projectile rings it; the comparator reads 15 for
- * one second after each ring. The only scheduled tick is the one that ends that second.
+ * one second after each ring. The only scheduled tick is the one that ends that second. A chime with a warding cap
+ * (an observer by default) checks for mobs of its tuning every few ticks and rings by itself when one is in range.
  */
 public class BelfryChimeBlock extends BaseEntityBlock {
     public static final MapCodec<BelfryChimeBlock> CODEC = simpleCodec(BelfryChimeBlock::new);
     public static final BooleanProperty HAS_BELL = BooleanProperty.create("has_bell");
     public static final BooleanProperty RINGING = BooleanProperty.create("ringing");
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    public static final BooleanProperty WARDED = BooleanProperty.create("warded");
     private static final VoxelShape SHAPE = Block.box(3.0D, 2.0D, 3.0D, 13.0D, 16.0D, 13.0D);
 
     public BelfryChimeBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(HAS_BELL, false).setValue(RINGING, false)
-                .setValue(POWERED, false));
+                .setValue(POWERED, false).setValue(WARDED, false));
     }
 
     @Override
@@ -55,12 +60,21 @@ public class BelfryChimeBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(HAS_BELL, RINGING, POWERED);
+        builder.add(HAS_BELL, RINGING, POWERED, WARDED);
     }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BelfryChimeBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                            BlockEntityType<T> type) {
+        if (level.isClientSide() || !state.getValue(WARDED)) {
+            return null;
+        }
+        return createTickerHelper(type, CampanileRegistry.BELFRY_CHIME_BE.get(), BelfryChimeBlockEntity::serverTick);
     }
 
     @Override
@@ -86,6 +100,22 @@ public class BelfryChimeBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
+        if (stack.is(CampanileRegistry.WARDING_CAPS) && !state.getValue(WARDED)) {
+            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BelfryChimeBlockEntity be) {
+                be.setCap(stack.consumeAndReturn(1, player));
+                level.setBlock(pos, state.setValue(WARDED, true), Block.UPDATE_ALL);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (stack.is(CampanileRegistry.WAXED_CORD.get())
+                && level.getBlockEntity(pos) instanceof BelfryChimeBlockEntity waxing && !waxing.waxed()) {
+            if (!level.isClientSide()) {
+                stack.consume(1, player);
+                waxing.setWaxed(true);
+                level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (!(stack.getItem() instanceof HandbellItem) || state.getValue(HAS_BELL)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
@@ -99,15 +129,17 @@ public class BelfryChimeBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit) {
-        if (!state.getValue(HAS_BELL)) {
+        boolean bell = state.getValue(HAS_BELL);
+        if (!bell && !state.getValue(WARDED)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BelfryChimeBlockEntity be) {
-            ItemStack bell = be.takeBell();
-            if (!player.addItem(bell)) {
-                player.drop(bell, false);
+            ItemStack out = bell ? be.takeBell() : be.takeCap();
+            if (!player.addItem(out)) {
+                player.drop(out, false);
             }
-            level.setBlock(pos, state.setValue(HAS_BELL, false), Block.UPDATE_ALL);
+            level.setBlock(pos, bell ? state.setValue(HAS_BELL, false) : state.setValue(WARDED, false),
+                    Block.UPDATE_ALL);
         }
         return InteractionResult.SUCCESS;
     }

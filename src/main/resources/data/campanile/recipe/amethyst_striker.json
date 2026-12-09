@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    " A ",
+    " C "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "A": "minecraft:amethyst_shard",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "campanile:amethyst_striker",
+    "count": 1
+  }
+}

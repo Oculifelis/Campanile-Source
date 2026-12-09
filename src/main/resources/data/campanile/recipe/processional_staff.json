@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " Y ",
+    "GSG",
+    " R "
+  ],
+  "key": {
+    "Y": "campanile:oak_yoke",
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:stick",
+    "R": "campanile:reed_strip"
+  },
+  "result": {
+    "id": "campanile:processional_staff",
+    "count": 1
+  }
+}

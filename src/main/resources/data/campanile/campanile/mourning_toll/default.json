@@ -1,0 +1,9 @@
+{
+  "undead_lull_radius": 12.0,
+  "undead_lull_ticks": 140,
+  "spawner_slow_radius": 10.0,
+  "manual_spawner_delay_add_ticks": 120,
+  "redstone_spawner_delay_add_ticks": 60,
+  "cooldown_ticks": 160,
+  "affected_undead_tag": "minecraft:undead"
+}

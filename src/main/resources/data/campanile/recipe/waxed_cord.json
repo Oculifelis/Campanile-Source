@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:strings",
+    "#c:strings",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "campanile:waxed_cord",
+    "count": 2
+  }
+}

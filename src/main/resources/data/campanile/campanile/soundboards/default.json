@@ -1,0 +1,7 @@
+{
+  "cone_angle_degrees": 90.0,
+  "forward_range_multiplier": 1.45,
+  "rear_leak_radius": 0.0,
+  "rear_audio_volume_multiplier": 0.5,
+  "supported_bell_blocks_tag": "#campanile:soundboard_targets"
+}

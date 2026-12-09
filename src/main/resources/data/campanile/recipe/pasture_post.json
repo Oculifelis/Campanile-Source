@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    " F ",
+    " P "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "F": "#minecraft:fences",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "campanile:pasture_post",
+    "count": 2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "debounce_ticks": 20,
+  "redstone_pulse_ticks": 10,
+  "redstone_power": 15,
+  "detect_depth_blocks": 2,
+  "hostile_pitch_semitones": -4.0,
+  "player_pitch_semitones": 2.0
+}

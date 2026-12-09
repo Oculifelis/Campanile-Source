@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    "IWI",
+    " C "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "I": "minecraft:iron_nugget",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "id": "campanile:guide_pulley",
+    "count": 2
+  }
+}

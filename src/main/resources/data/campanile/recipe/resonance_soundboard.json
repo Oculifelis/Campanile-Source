@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PCP",
+    "PRP",
+    "PWP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "minecraft:copper_ingot",
+    "R": "campanile:reed_strip",
+    "W": "#minecraft:wool"
+  },
+  "result": {
+    "id": "campanile:resonance_soundboard",
+    "count": 1
+  }
+}

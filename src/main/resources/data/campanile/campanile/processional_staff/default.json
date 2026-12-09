@@ -1,0 +1,8 @@
+{
+  "cadence_window_ticks": 40,
+  "cadence_cooldown_multiplier": 0.75,
+  "min_clamped_cooldown_ticks": 15,
+  "require_distinct_tunings_for_cadence": true,
+  "allow_ring_in_xp": true,
+  "excluded_bells_tag": "campanile:staff_excluded_bells"
+}

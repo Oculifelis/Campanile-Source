@@ -1,0 +1,13 @@
+{
+  "metals": {
+    "minecraft:copper_ingot": "campanile:copper_handbell",
+    "minecraft:iron_ingot": "campanile:iron_handbell",
+    "minecraft:gold_ingot": "campanile:gold_handbell",
+    "minecraft:amethyst_shard": "campanile:amethyst_handbell",
+    "minecraft:prismarine_shard": "campanile:prismarine_handbell"
+  },
+  "metal_count": 4,
+  "heaters_tag": "#campanile:foundry_heaters",
+  "min_cooldown_ticks": 15,
+  "max_range": 24.0
+}

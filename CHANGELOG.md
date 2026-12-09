@@ -1,5 +1,72 @@
 # Changelog
 
+## 0.2.1
+
+- Added the Oak Yoke for mounting handbells on walls and ceilings
+- Added the Iron Bell Stand with bonus ringing range on stone and metal bases
+- Added Jade tooltips showing a mounted bell's tuning, ring-in state and base bonus
+- Added bone, felt and quartz clappers that change a handbell's reach, pitch and effects when fitted on the Tuning Anvil
+- Added a quiet felt clapper that rings without waking sculk sensors or the Warden
+- Added the Brass Hearthbell to call tamed pets toward campfires and calm nearby passive mobs
+- Added Waxed Cord for crafting Hearthbells and warming hung Belfry Chime pitches
+- Added Brazing Flux and Solder Wire to repair cracked bells on the Tuning Anvil
+- Added the brazed bell state with a shorter reach, longer Discord and a low raspy undertone
+- Added dyeable Silk Tassels that tie onto handbells and Belfry Chimes for a third drone voice
+- Added the Tassel Loom for dyeing tassels and showing a bell's chord voices
+- Added Fulgurum Reaction Salt steeping for longer elemental Discord on tasseled bells
+- Added the Watchman's Rattle for the Curios belt slot or offhand to warn of hostile mobs approaching from behind
+- Added Brass Clackers as a crafting part for percussion instruments
+- Added the Glass Harmonica, an element-only bell that comes off the reagent already in tune and holds Discord longer
+- Added the Wet-Finger Cloth for restoring Glass Harmonica durability
+- Added lunar-blown Glass Harmonicas from Perigee brine-etched glass that ring stronger under an open night sky
+- Added Belfry Ropes to ring hung chimes and mounted bells from up to thirty-two blocks away
+- Added the Tidebell, a prismarine handbell that keeps full reach underwater
+- Added moon tides to the Tidebell's reach and push, with a wider range when Perigee is installed
+- Added Brass Guide Pulleys for routing bell pull lines around corners and rafters
+- Added Rope Cleats to tie off bell ropes against accidental pulls
+- Added Shepherd's Collars for livestock that double wheat-bell call range and jingle when threats approach
+- Added Pasture Posts to muster collared herds around a chosen field point
+- Added the Door Chime, with four passage filters and a redstone pulse
+- Added Door Chime mounting on Lararium Waxed Lintels without breaking their seal
+- Added the Brass Pitch Pipe, which reads bell partials on a Tuning Anvil and makes over-strikes less likely to crack
+- Added Reed Strips
+- Added Lararium room readings to the Pitch Pipe
+- Added the Carillon Frame, which hangs and plays up to four handbells in one block
+- Added Sequential and Analog Select redstone modes to the Carillon Frame
+- Added Belfry Rope support for stepping Carillon Frames from below
+- Added the Heavy Iron Knell, a ceiling-hung bell that lulls nearby undead and delays monster spawners
+- Added Belfry Rope and redstone triggering for the Heavy Iron Knell, with a shorter spawner delay from redstone
+- Added the Cast-Iron Dinner Bell to rally nearby villagers and pets to a homestead
+- Added the Resonance Soundboard to focus hung chimes and mounted bells into a longer ninety-degree forward cone
+- Added Acoustic Wedges to soften rear bell volume behind soundboards
+- Added the Called to Table effect granting bonus saturation on the next meal eaten
+- Changed cracked bells to stay cracked, ringing short and never ringing in until brazed
+- Added the Amethyst Striker clapper for popping mature amethyst clusters cleanly from six blocks away
+- Added support for Amethyst Striker harvesting in crystal basins from other mods
+- Added the Casting Crucible and Clay Foundry Molds for casting Flared, Beehive and Pagoda bell profiles
+- Added distinct shapes, pitch shifts and range against speed trade-offs for each cast bell profile
+- Added Jade crucible pour readouts and a JEI page for bell casting
+- Added the Echo Chamber, a vault of Echo Vault Bricks under an Echo Keystone
+- Added a delayed half-strength Echo Wave twenty-five ticks after any bell rings under a formed vault
+- Added the Swaying Censer Bell for the Curios ring slot, ringing automatically when blocking blows with a shield
+- Added Tuning Anvil element and creature tuning support for compact parry pulses
+- Added dyeable Wool Mufflers that wrap onto Chime Pins, Bell Anklets, Watchman's Rattles and Censer Bells
+- Added a mute toggle for wrapped bells by sneak-using a Wool Muffler
+- Added shadow muting for wrapped bells worn with a Perigee shadow-sight lens in dim light
+- Added the Hollow-Cast Bell to wake nearby Lararium spirit rooms
+- Added ethereal mob lulling and a short glow on invisible mobs when the Hollow-Cast Bell rings outside spirit rooms
+- Added the Storm Bell, a rooftop bell that tolls with thunder to calm livestock and give hostile mobs Discord
+- Added a static pulse from storm tolls that primes nearby Fulgurum Catcher Spires
+- Added the Master's Hammer, which shows exact cent offsets for the hum, tierce and nominal on Tuning Anvils
+- Added one automatic crack save per bell when a Master's Hammer over-strike would crack it
+- Fixed the Hollow-Cast Bell missing mobs that turned invisible that same moment
+- Added the Processional Staff to mount and carry any two handbells in one slot
+- Added right-click and sneak-right-click controls to ring the upper and lower bells separately
+- Added a twenty-five percent cooldown discount when alternating two differently tuned bells within two seconds
+- Added the Grand Belfry Crown to ring up to four linked tower bells from one redstone signal
+- Added Lararium, Perigee and Fulgurum signal bridges for the Grand Belfry Crown
+- Added feedback-loop protection and per-channel cooldowns to the Grand Belfry Crown
+
 ## 0.1.0
 
 - Added copper, iron, gold, amethyst and prismarine handbells

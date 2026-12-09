@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "W W",
+    "PPP"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "P": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "campanile:acoustic_wedges",
+    "count": 4
+  }
+}

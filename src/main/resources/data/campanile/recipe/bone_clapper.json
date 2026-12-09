@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    " M ",
+    " M "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "M": "minecraft:bone"
+  },
+  "result": {
+    "id": "campanile:bone_clapper",
+    "count": 1
+  }
+}

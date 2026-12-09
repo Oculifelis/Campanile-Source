@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "fulgurum:catcher_spire",
+      "required": false
+    },
+    {
+      "id": "fulgurum:lightning_catcher",
+      "required": false
+    }
+  ]
+}

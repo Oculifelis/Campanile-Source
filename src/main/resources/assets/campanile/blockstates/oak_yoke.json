@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,hanging=false,has_bell=false,powered=false": {
+      "model": "campanile:block/oak_yoke"
+    },
+    "facing=east,hanging=false,has_bell=false,powered=false": {
+      "model": "campanile:block/oak_yoke",
+      "y": 90
+    },
+    "facing=south,hanging=false,has_bell=false,powered=false": {
+      "model": "campanile:block/oak_yoke",
+      "y": 180
+    },
+    "facing=west,hanging=false,has_bell=false,powered=false": {
+      "model": "campanile:block/oak_yoke",
+      "y": 270
+    },
+    "facing=north,hanging=false,has_bell=false,powered=true": {
+      "model": "campanile:block/oak_yoke"
+    },
+    "facing=east,hanging=false,has_bell=false,powered=true": {
+      "model": "campanile:block/oak_yoke",
+      "y": 90
+    },
+    "facing=south,hanging=false,has_bell=false,powered=true": {
+      "model": "campanile:block/oak_yoke",
+      "y": 180
+    },
+    "facing=west,hanging=false,has_bell=false,powered=true": {
+      "model": "campanile:block/oak_yoke",
+      "y": 270
+    },
+    "facing=north,hanging=false,has_bell=true,powered=false": {
+      "model": "campanile:block/oak_yoke_hung"
+    },
+    "facing=east,hanging=false,has_bell=true,powered=false": {
+      "model": "campanile:block/oak_yoke_hung",
+      "y": 90
+    },
+    "facing=south,hanging=false,has_bell=true,powered=false": {
+      "model": "campanile:block/oak_yoke_hung",
+      "y": 180
+    },
+    "facing=west,hanging=false,has_bell=true,powered=false": {
+      "model": "campanile:block/oak_yoke_hung",
+      "y": 270
+    },
+    "facing=north,hanging=false,has_bell=true,powered=true": {
+      "model": "campanile:block/oak_yoke_hung"
+    },
+    "facing=east,hanging=false,has_bell=true,powered=true": {
+      "model": "campanile:block/oak_yoke_hung",
+      "y": 90
+    },
+    "facing=south,hanging=false,has_bell=true,powered=true": {
+      "model": "campanile:block/oak_yoke_hung",
+      "y": 180
+    },
+    "facing=west,hanging=false,has_bell=true,powered=true": {
+      "model": "campanile:block/oak_yoke_hung",
+      "y": 270
+    },
+    "facing=north,hanging=true,has_bell=false,powered=false": {
+      "model": "campanile:block/oak_yoke_ceiling"
+    },
+    "facing=east,hanging=true,has_bell=false,powered=false": {
+      "model": "campanile:block/oak_yoke_ceiling",
+      "y": 90
+    },
+    "facing=south,hanging=true,has_bell=false,powered=false": {
+      "model": "campanile:block/oak_yoke_ceiling",
+      "y": 180
+    },
+    "facing=west,hanging=true,has_bell=false,powered=false": {
+      "model": "campanile:block/oak_yoke_ceiling",
+      "y": 270
+    },
+    "facing=north,hanging=true,has_bell=false,powered=true": {
+      "model": "campanile:block/oak_yoke_ceiling"
+    },
+    "facing=east,hanging=true,has_bell=false,powered=true": {
+      "model": "campanile:block/oak_yoke_ceiling",
+      "y": 90
+    },
+    "facing=south,hanging=true,has_bell=false,powered=true": {
+      "model": "campanile:block/oak_yoke_ceiling",
+      "y": 180
+    },
+    "facing=west,hanging=true,has_bell=false,powered=true": {
+      "model": "campanile:block/oak_yoke_ceiling",
+      "y": 270
+    },
+    "facing=north,hanging=true,has_bell=true,powered=false": {
+      "model": "campanile:block/oak_yoke_ceiling_hung"
+    },
+    "facing=east,hanging=true,has_bell=true,powered=false": {
+      "model": "campanile:block/oak_yoke_ceiling_hung",
+      "y": 90
+    },
+    "facing=south,hanging=true,has_bell=true,powered=false": {
+      "model": "campanile:block/oak_yoke_ceiling_hung",
+      "y": 180
+    },
+    "facing=west,hanging=true,has_bell=true,powered=false": {
+      "model": "campanile:block/oak_yoke_ceiling_hung",
+      "y": 270
+    },
+    "facing=north,hanging=true,has_bell=true,powered=true": {
+      "model": "campanile:block/oak_yoke_ceiling_hung"
+    },
+    "facing=east,hanging=true,has_bell=true,powered=true": {
+      "model": "campanile:block/oak_yoke_ceiling_hung",
+      "y": 90
+    },
+    "facing=south,hanging=true,has_bell=true,powered=true": {
+      "model": "campanile:block/oak_yoke_ceiling_hung",
+      "y": 180
+    },
+    "facing=west,hanging=true,has_bell=true,powered=true": {
+      "model": "campanile:block/oak_yoke_ceiling_hung",
+      "y": 270
+    }
+  }
+}

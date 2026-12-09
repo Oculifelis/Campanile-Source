@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:aquatic",
+    {
+      "id": "#fundamentum:creature/aquatic",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "campanile:waxed_cord",
+    {
+      "id": "lararium:anchor_cord",
+      "required": false
+    }
+  ]
+}

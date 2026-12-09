@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " W ",
+    "GCG",
+    " C "
+  ],
+  "key": {
+    "W": "campanile:waxed_cord",
+    "G": "#c:ingots/gold",
+    "C": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "campanile:hearth_bell",
+    "count": 1
+  }
+}

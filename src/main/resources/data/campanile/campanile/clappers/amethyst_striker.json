@@ -1,0 +1,12 @@
+{
+  "item": "campanile:amethyst_striker",
+  "range_multiplier": 0.8,
+  "range_flat_bonus": 0.0,
+  "lulled_duration_multiplier": 0.8,
+  "discord_duration_multiplier": 1.1,
+  "cooldown_delta_ticks": 15,
+  "suppresses_vibrations": false,
+  "pitch_shift_semitones": 4.5,
+  "crystal_harvest_radius": 6,
+  "fulgurum_basin_pure_bonus": 0.05
+}

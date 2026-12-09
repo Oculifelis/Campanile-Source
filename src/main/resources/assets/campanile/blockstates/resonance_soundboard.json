@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "campanile:block/resonance_soundboard"
+    },
+    "facing=south": {
+      "model": "campanile:block/resonance_soundboard",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "campanile:block/resonance_soundboard",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "campanile:block/resonance_soundboard",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "campanile:block/resonance_soundboard",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "campanile:block/resonance_soundboard",
+      "x": 90
+    }
+  }
+}

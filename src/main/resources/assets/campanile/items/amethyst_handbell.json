@@ -16,8 +16,29 @@
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "campanile:item/amethyst_handbell_held"
+      "type": "minecraft:select",
+      "property": "minecraft:component",
+      "component": "campanile:bell_profile",
+      "cases": [
+        {
+          "when": "campanile:beehive",
+          "model": {
+            "type": "minecraft:model",
+            "model": "campanile:item/amethyst_handbell_held_beehive"
+          }
+        },
+        {
+          "when": "campanile:pagoda",
+          "model": {
+            "type": "minecraft:model",
+            "model": "campanile:item/amethyst_handbell_held_pagoda"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "campanile:item/amethyst_handbell_held"
+      }
     }
   }
 }

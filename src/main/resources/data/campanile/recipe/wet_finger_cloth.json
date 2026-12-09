@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "#minecraft:wool",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "campanile:wet_finger_cloth",
+    "count": 4
+  }
+}

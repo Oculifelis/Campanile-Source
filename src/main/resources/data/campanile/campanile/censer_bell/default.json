@@ -1,0 +1,8 @@
+{
+  "parry_radius": 4.5,
+  "cooldown_ticks": 80,
+  "effect_duration_ticks": 60,
+  "creature_pushback_strength": 0.45,
+  "min_blocked_damage": 1.0,
+  "allow_stacking_two_rings": false
+}

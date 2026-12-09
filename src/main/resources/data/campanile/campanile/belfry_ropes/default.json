@@ -1,0 +1,7 @@
+{
+  "max_total_length": 32,
+  "max_pulley_turns": 4,
+  "pull_delay_ticks_per_8_blocks": 1,
+  "bell_targets_tag": "campanile:rope_ringable",
+  "grants_ring_in_xp": true
+}

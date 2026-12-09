@@ -252,6 +252,1038 @@
           "amount": 1
         }
       ]
+    },
+    "campanile:oak_yoke": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:iron_bell_stand": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:bone_clapper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:felt_clapper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:pannus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:quartz_clapper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:waxed_cord": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:hearth_bell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:brazing_flux": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:solder_wire": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:silk_tassel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:pannus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:tassel_loom": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:pannus",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:brass_clacker": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:watchmans_rattle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:glass_harmonica": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:wet_finger_cloth": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:pannus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:belfry_rope": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:guide_pulley": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:rope_cleat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:tidebell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:shepherds_collar": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:pasture_post": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:door_chime": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:reed_strip": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:pitch_pipe": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:carillon_frame": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:iron_knell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 3
+        }
+      ]
+    },
+    "campanile:dinner_bell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:resonance_soundboard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:acoustic_wedges": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:pannus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:amethyst_striker": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:mold_flared": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:mold_beehive": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:mold_pagoda": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:clay_mold_blank": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:casting_crucible": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:echo_vault_brick": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:echo_keystone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:censer_bell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:wool_muffler": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:pannus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 1
+        }
+      ]
+    },
+    "campanile:hollow_cast_bell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:storm_bell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 3
+        }
+      ]
+    },
+    "campanile:masters_hammer": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 3
+        }
+      ]
+    },
+    "campanile:processional_staff": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 2
+        }
+      ]
+    },
+    "campanile:grand_belfry_crown": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 5
+        }
+      ]
     }
   }
 }

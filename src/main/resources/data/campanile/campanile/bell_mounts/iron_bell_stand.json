@@ -1,0 +1,8 @@
+{
+  "block": "campanile:iron_bell_stand",
+  "accepts_tag": "campanile:handbells",
+  "range_bonus_blocks": 2,
+  "bonus_base_tag": "campanile:resonant_bases",
+  "redstone_cooldown_ticks": 20,
+  "grants_ring_in_xp": false
+}

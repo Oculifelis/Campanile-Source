@@ -1,0 +1,15 @@
+{
+  "lightning_trigger_radius": 48.0,
+  "ambient_thunder_interval_ticks": 400,
+  "bell_effect_radius": 16.0,
+  "fulgurum_prime_radius": 10.0,
+  "fulgurum_prime_duration_ticks": 300,
+  "prime_cooldown_ticks": 200,
+  "lightning_discord_ticks": 120,
+  "clear_sky_discord_ticks": 80,
+  "animal_lull_ticks": 200,
+  "swing_cooldown_ticks": 20,
+  "open_sky_reach": 2,
+  "prime_targets_tag": "campanile:storm_primeable",
+  "relay_targets_tag": "campanile:storm_relays"
+}

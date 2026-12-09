@@ -1,0 +1,7 @@
+{
+  "unmuted_volume_multiplier": 0.6,
+  "perigee_shadow_auto_mute": true,
+  "perigee_lenses_tag": "perigee:shadow_sight_lenses",
+  "allow_manual_toggle": true,
+  "shadow_light_threshold": 7
+}

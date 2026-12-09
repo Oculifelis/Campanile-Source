@@ -1,0 +1,13 @@
+{
+  "item": "campanile:tidebell",
+  "solo_min_radius": 8.0,
+  "solo_max_radius": 14.0,
+  "solo_min_knockback": 0.4,
+  "solo_max_knockback": 0.95,
+  "perigee_min_radius": 8.0,
+  "perigee_max_radius": 16.0,
+  "perigee_min_knockback": 0.4,
+  "perigee_max_knockback": 1.1,
+  "aquatic_knockback_bonus": 0.15,
+  "perigee_shimmer_at": 0.75
+}

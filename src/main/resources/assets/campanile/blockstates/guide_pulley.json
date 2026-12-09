@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "campanile:block/guide_pulley"
+    },
+    "powered=true": {
+      "model": "campanile:block/guide_pulley"
+    }
+  }
+}

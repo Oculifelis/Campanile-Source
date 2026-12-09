@@ -1,0 +1,569 @@
+{
+  "id": "campanile:notes",
+  "title": "Bellfounder's Notes",
+  "subtitle": "Campanile",
+  "style": "fundamentum:lab_notebook",
+  "icon": "campanile:iron_handbell",
+  "intro": "Notes on casting, tuning and hanging handbells, and the creatures each note reaches.",
+  "categories": [
+    {
+      "id": "bells",
+      "title": "Bells",
+      "icon": "campanile:iron_handbell"
+    },
+    {
+      "id": "tuning",
+      "title": "Tuning",
+      "icon": "campanile:tuning_hammer"
+    },
+    {
+      "id": "chimes",
+      "title": "Chimes",
+      "icon": "campanile:belfry_chime"
+    },
+    {
+      "id": "mounts",
+      "title": "Mounts",
+      "icon": "campanile:iron_bell_stand"
+    }
+  ],
+  "entries": [
+    {
+      "id": "campanile:handbells",
+      "category": "bells",
+      "title": "Handbells",
+      "subtitle": "Five Casts",
+      "icon": "campanile:copper_handbell",
+      "order": 1,
+      "facts": [
+        "A tuned handbell rings once in an area and reaches every creature of its tuning.",
+        "Copper reaches 6 blocks and recovers fastest after gold. Iron reaches 8. Gold reaches 10 and recovers quickest. Amethyst reaches 9 and gains the most when hung.",
+        "Prismarine reaches 8 blocks and doubles its reach under water.",
+        "An untuned bell only rings."
+      ],
+      "flavour": "Every metal carries a different distance."
+    },
+    {
+      "id": "campanile:ringing_in",
+      "category": "bells",
+      "title": "Ringing In",
+      "subtitle": "Rough, Rung in, Perfect",
+      "icon": "campanile:gold_handbell",
+      "order": 2,
+      "facts": [
+        "A new bell is Rough. Each true ring that reaches a mob rings it in further.",
+        "After 20 true rings it is Rung in and after 80 it is Perfect.",
+        "A Rung in bell rings a quarter stronger with more reach. A Perfect bell rings half again as strong."
+      ],
+      "flavour": "A bell sounds better the more it is rung."
+    },
+    {
+      "id": "campanile:tunings",
+      "category": "bells",
+      "title": "Tunings",
+      "subtitle": "Who Hears What",
+      "icon": "campanile:amethyst_handbell",
+      "order": 3,
+      "facts": [
+        "Bone tunes for the undead and drives them off weakened. Spider eye tunes for arthropods and slows them.",
+        "Emerald drives illagers back and makes them glow. Redstone slows constructs and puts Discord on them.",
+        "Wheat calls livestock. A honey bottle calms neutral mobs for 30 seconds.",
+        "Prismarine crystals tune for aquatic creatures and drive them off. Perigee Phase Salts work too.",
+        "Element tunings strip element shields, and Discord lowers element resistance.",
+        "Element reactions hit a mob with Discord harder.",
+        "With Tempestas installed, a bell rung under open sky in a thunderstorm leaves an electric aura on every mob it reaches."
+      ],
+      "flavour": "Each kind answers to its own note."
+    },
+    {
+      "id": "campanile:anvil",
+      "category": "tuning",
+      "title": "Tuning Anvil",
+      "subtitle": "Reagents and Chords",
+      "icon": "campanile:tuning_anvil",
+      "order": 1,
+      "facts": [
+        "Place a bell or worn bell on the anvil, then use a reagent on it to tune it.",
+        "A different reagent adds a chord voice, up to three. Chord voices ring weaker than the main tuning.",
+        "Sneak with a reagent to start over.",
+        "A comparator reads 5 for each true note."
+      ],
+      "flavour": "The anvil sets the note. The hammer sets it true."
+    },
+    {
+      "id": "campanile:hammer",
+      "category": "tuning",
+      "title": "Tuning Hammer",
+      "subtitle": "Hum, Tierce, Nominal",
+      "icon": "campanile:tuning_hammer",
+      "order": 2,
+      "facts": [
+        "Each tuning has a target for three notes: the hum, the tierce and the nominal.",
+        "Strike the base for the hum, the waist for the tierce and the top for the nominal. Each strike moves one note one step. Sneak to strike down.",
+        "Striking past the target cracks the bell back down and wears it. A bell worn too far splits apart.",
+        "A bell with all three notes true rings at full strength."
+      ],
+      "flavour": "Strike light. Bronze does not forgive."
+    },
+    {
+      "id": "campanile:belfry",
+      "category": "chimes",
+      "title": "Belfry Chime",
+      "subtitle": "Redstone",
+      "icon": "campanile:belfry_chime",
+      "order": 1,
+      "facts": [
+        "Hangs from the block above it. Use a handbell on it to hang the bell.",
+        "A hung bell rings on a redstone pulse with half again its reach.",
+        "Use an observer on a chime to make it a Warding Chime. It rings by itself when a mob of its tuning comes in range, then rests 10 seconds.",
+        "Use an empty hand to take the bell back, then the observer."
+      ],
+      "flavour": "A bell in a tower keeps the watch."
+    },
+    {
+      "id": "campanile:worn",
+      "category": "chimes",
+      "title": "Worn Bells",
+      "subtitle": "Curios",
+      "icon": "campanile:chime_pin",
+      "order": 2,
+      "facts": [
+        "Worn bells ring by themselves and tune on the anvil like handbells.",
+        "The Chime Pin reaches 5 blocks. It rings when a mob hits the wearer or an element it is tuned to strikes.",
+        "The Bell Anklet reaches 4 blocks. It rings on a hard fall or a mob hit.",
+        "Worn bells need a long rest between rings."
+      ],
+      "flavour": "A small bell, always listening."
+    },
+    {
+      "id": "campanile:mounts",
+      "category": "mounts",
+      "title": "Yokes and Stands",
+      "subtitle": "Mounted Handbells",
+      "icon": "campanile:oak_yoke",
+      "order": 1,
+      "facts": [
+        "An Oak Yoke hangs a handbell on a wall or under a ceiling. An Iron Bell Stand holds one on the floor or a table.",
+        "Use a handbell on a mount to set it in. Use an empty hand to ring it with its full tuning and chord. Sneak with an empty hand to take it back unchanged.",
+        "A redstone pulse rings a mounted bell at most once a second. Redstone rings never ring a bell in.",
+        "An Iron Bell Stand on copper, iron, gold, stone bricks or amethyst reaches two blocks further."
+      ],
+      "flavour": "A bell on the wall is a bell at hand."
+    },
+    {
+      "id": "campanile:clappers",
+      "category": "tuning",
+      "title": "Clappers",
+      "subtitle": "Bone, Felt and Quartz",
+      "icon": "campanile:felt_clapper",
+      "order": 20,
+      "facts": [
+        "A clapper fits on a handbell at the Tuning Anvil. Use the clapper on the bell sitting on the anvil. Fitting a new one gives the old one back.",
+        "A Bone Clapper adds 3 blocks of reach and pushes 20% harder, but Lulled lasts a quarter less and each ring wears the bell one point more.",
+        "A Felt Clapper rings at 70% reach (never under 4 blocks) and Lulled lasts twice as long. Sculk sensors and the Warden do not hear it.",
+        "A Quartz Clapper makes Discord last 40% longer and clears auras of the parent element too, with a cooldown half a second longer.",
+        "Mounted bells keep their clapper. Packs add clappers in data/<namespace>/campanile/clappers/."
+      ],
+      "flavour": "Bone for the far field, felt for the crypt, quartz for the storm."
+    },
+    {
+      "id": "campanile:hearth",
+      "category": "bells",
+      "title": "Hearthbell",
+      "subtitle": "Calling Pets Home",
+      "icon": "campanile:hearth_bell",
+      "order": 30,
+      "facts": [
+        "The Brass Hearthbell calls the ringer's tamed pets within 16 blocks. They walk to a lit campfire or soul campfire within 5 blocks of the bell, or to the ringer.",
+        "Pets and villagers in reach get Lulled for 8 seconds and Regeneration I for 3 seconds. Regeneration comes at most once a minute for each mob.",
+        "Pets told to sit stay sitting. Rung on a stand or a Belfry Chime by redstone, the bell calls every tamed pet, whoever owns it.",
+        "Each ring that calls a pet rings the bell in, and reach grows to 20 and then 24 blocks. A Hearthbell takes no tuning.",
+        "Waxed Cord used on a Belfry Chime makes it ring two semitones lower. Packs change the numbers in campanile/special_bells/."
+      ],
+      "flavour": "A bell for the yard, not the graveyard."
+    },
+    {
+      "id": "campanile:brazing",
+      "category": "tuning",
+      "title": "Crack Mending",
+      "subtitle": "Flux, Solder and Brazed Bells",
+      "icon": "campanile:solder_wire",
+      "order": 30,
+      "facts": [
+        "Striking a note past its target cracks the bell. A cracked bell rings at 70 percent reach and never rings in.",
+        "Load Brazing Flux and Solder Wire onto the Tuning Anvil with the cracked bell, then strike once with the Tuning Hammer. The mend costs 4 hammer durability and keeps the tuning and chord voices.",
+        "A brazed bell rings at 85 percent reach and its Discord lasts a quarter longer, with a low raspy undertone under every ring.",
+        "Its notes no longer crack when struck too far, and it rings in only as far as Rung In, so an uncracked bell stays the better casting.",
+        "Packs change the numbers in campanile/brazing/."
+      ],
+      "flavour": "A seam that sings a little rough."
+    },
+    {
+      "id": "campanile:tassels",
+      "category": "tuning",
+      "title": "Silk Tassels",
+      "subtitle": "Drone Voices",
+      "icon": "campanile:silk_tassel",
+      "order": 40,
+      "facts": [
+        "Use a Silk Tassel on a handbell sitting on the Tuning Anvil to tie it on. A tied tassel cuts the cooldown by 3 ticks, never below 15. Shears on the anvil cut it off with its dye and drone kept.",
+        "On the Tassel Loom a tassel takes any dye. Blaze powder, a snowball, redstone or prismarine crystals steep a fire, ice, electric or water drone into it. Crafting a tassel with the reagent works too.",
+        "A drone adds half a second to Discord against its element and clears one more aura tier. With no chord voice of that element, the drone rings as a voice of its own.",
+        "Fulgurum Reaction Salt steeps the element of its reaction and adds a full second instead.",
+        "A handbell used on the loom shows its chord voices. Belfry Chimes carry the tassel of the bell hung in them. Packs change the numbers and reagents in campanile/chord_drones/."
+      ],
+      "flavour": "A ribbon of colour, a thread of sound."
+    },
+    {
+      "id": "campanile:rattle",
+      "category": "chimes",
+      "title": "Watchman's Rattle",
+      "subtitle": "Eyes Behind",
+      "icon": "campanile:watchmans_rattle",
+      "order": 30,
+      "facts": [
+        "Carry the Watchman's Rattle in the offhand or a Curios belt slot. It checks a 120 degree cone behind the wearer out to 7 blocks every half second.",
+        "A hostile mob in that cone, in plain sight, sets off a clack only the wearer hears and a note saying which side it came from. The closest mob is Lulled for 2 seconds.",
+        "Each clack wears the rattle by 1 and starts a 6 second wait, shared by every rattle the player carries. Walls hide mobs from it. Copper ingots repair it.",
+        "Packs change the cone, reach, wait and Lulled time in campanile/rattle_config/, and list mobs it ignores in the campanile:rattle_ignored entity tag."
+      ],
+      "flavour": "A dry clatter at the back of the neck."
+    },
+    {
+      "id": "campanile:harmonica",
+      "category": "tuning",
+      "title": "Glass Harmonica",
+      "subtitle": "Rung From the Rim",
+      "icon": "campanile:glass_harmonica",
+      "order": 50,
+      "facts": [
+        "The Glass Harmonica rings like a handbell with a 9 block reach and a short cooldown. Its Discord lasts half again as long as a metal bell's.",
+        "Glass takes element tunings only. Sneak-use it with the element's reagent in the other hand, or set it on the Tuning Anvil, and it comes off the reagent already true. The Tuning Hammer never strikes it.",
+        "Each tuned ring wears it by 1. Craft it with a Wet-Finger Cloth to restore 24.",
+        "A harmonica blown from Perigee brine-etched glass is lunar-blown. Under an open night sky in the Overworld it holds Discord longer still, and one ring in four costs no durability.",
+        "Packs change the Discord, the lunar numbers and the cloth repair in campanile/glass_harmonica/."
+      ],
+      "flavour": "A wet fingertip on a glass rim, and the night goes quiet."
+    },
+    {
+      "id": "campanile:ropes",
+      "category": "chimes",
+      "title": "Belfry Ropes",
+      "subtitle": "Ringing From Below",
+      "icon": "campanile:belfry_rope",
+      "order": 40,
+      "facts": [
+        "A Belfry Rope hangs under a Belfry Chime, an Oak Yoke, an Iron Bell Stand, a Brass Guide Pulley or another hanging rope. Use rope on a hanging rope to pay out one more segment at the bottom.",
+        "Use any segment to pull the line. The tug takes a tick for every 8 blocks, then the bell at the top rings. A pull rings a mounted bell in like a ring by hand. Players climb hanging rope like a ladder.",
+        "A Guide Pulley turns a line onto any of its faces. A line runs 32 blocks at most through 4 pulleys. A redstone signal on a pulley pulls the line like a redstone pulse on the bell.",
+        "Use a Rope Cleat beside the line to tie it off. A tied line rings nothing until the cleat is used again.",
+        "Packs change the length, turns, tug delay and the bells a line rings in campanile/belfry_ropes/ and the campanile:rope_ringable block tag."
+      ],
+      "flavour": "One tug at the foot of the tower, and the whole belfry speaks."
+    },
+    {
+      "id": "campanile:tidebell",
+      "category": "bells",
+      "title": "Tidebell",
+      "subtitle": "Rung by the Moon",
+      "icon": "campanile:tidebell",
+      "order": 40,
+      "facts": [
+        "The Tidebell is a prismarine handbell that follows the moon. Its reach grows from 8 blocks at new moon to 14 at full moon, and its push grows from a plain bell's to more than twice as hard.",
+        "With Perigee installed the reach runs from 8 to 16 blocks, and the bell shimmers when the moon is nearly full.",
+        "In the Nether and the End there is no moon, so the bell rings at its smallest reach. It keeps its full reach underwater and pushes sea creatures 15% harder.",
+        "It tunes on the Tuning Anvil like any handbell, hangs in a Belfry Chime and sits on a yoke or stand.",
+        "Packs change the reach, push and sea creature bonus in campanile/tidebell/ and the campanile:tidebell_aquatic entity tag."
+      ],
+      "flavour": "The sea answers the bell the way it answers the moon."
+    },
+    {
+      "id": "campanile:collar",
+      "category": "bells",
+      "title": "Shepherd's Collar",
+      "subtitle": "Bells for the Herd",
+      "icon": "campanile:shepherds_collar",
+      "order": 50,
+      "facts": [
+        "A Shepherd's Collar is leather and a small copper bell. Use it on a sheep, cow, mooshroom, pig, goat, horse, donkey, mule, llama, camel, chicken, wolf or cat to fit it.",
+        "A collared animal hears a calling bell, such as a livestock tuning, from twice as far as a bare one.",
+        "The collar jingles when a hostile mob, or a wolf or fox hunting the animal, comes within 8 blocks. It rings at most once every 5 seconds.",
+        "Sneak-use shears on the animal to take the collar back. A collared animal that dies drops its collar.",
+        "Use a calling bell on a Pasture Post to bind it there. Collared animals within 24 blocks of the post then walk to the post when that bell rings, not to the ringer.",
+        "Packs change the range, the jingle and the post radius in campanile/shepherd_collar/ and the animals in the campanile:collarable_animals entity tag."
+      ],
+      "flavour": "The herd comes home before the bell has stopped swinging."
+    },
+    {
+      "id": "campanile:door_chime",
+      "category": "bells",
+      "title": "Door Chime",
+      "subtitle": "The Shopkeeper's Bell",
+      "icon": "campanile:door_chime",
+      "order": 55,
+      "facts": [
+        "The Door Chime is a small brass bell for a doorway. Hang it under the header or on the front of the wall above the door.",
+        "It rings when something walks into the two blocks under it, then sends a one-second redstone pulse at full strength into the block it hangs from.",
+        "Use it to cycle what sets it off between everything, players, hostile mobs and mobs only.",
+        "A mob standing in the doorway rings it only once, and the chime waits a second between rings. Hostile mobs ring it four semitones lower and players two semitones higher.",
+        "With Lararium installed it hangs on a Waxed Lintel without breaking the lintel's seal.",
+        "Packs change the timing, the pulse, the depth and the pitches in campanile/door_chimes/ and the lintels in the campanile:door_chime_mounts block tag."
+      ],
+      "flavour": "Every caller is announced, welcome or not."
+    },
+    {
+      "id": "campanile:pitch_pipe",
+      "category": "bells",
+      "title": "Brass Pitch Pipe",
+      "subtitle": "Tuning by Ear",
+      "icon": "campanile:pitch_pipe",
+      "order": 60,
+      "facts": [
+        "The Brass Pitch Pipe blows a quiet reference tone. Sneak-use it in the air to step the tone up one semitone, through all twelve.",
+        "Use it on a Tuning Anvil holding a tuned bell. It reads how far the hum, tierce and nominal sit from true, flat as a minus, and names the note to raise next.",
+        "For 10 seconds after a reading the anvil is guided, for anyone striking it. An over-strike then cracks the bell only half the time. The first strike the guidance spares ends it, so a second careless strike still cracks.",
+        "Blown within 12 blocks of a Lararium Hollow Heart, the pipe also names the room's inhabitant and its breath reserve.",
+        "The pipe never rings like a bell, so it moves and calms nothing.",
+        "Packs change the guided window, the crack chance, the cooldown and the room range in campanile/pitch_pipe/."
+      ],
+      "flavour": "Listen first, then strike."
+    },
+    {
+      "id": "campanile:carillon",
+      "category": "bells",
+      "title": "Carillon Frame",
+      "subtitle": "Four Bells, One Block",
+      "icon": "campanile:carillon_frame",
+      "order": 65,
+      "facts": [
+        "The Carillon Frame is an open timber rack that holds up to four handbells. Use a handbell on it to hang it in the next free slot. Sneak-use with an empty hand takes the last one back, whole.",
+        "In Sequential mode each rising redstone pulse rings the next bell and moves on, so a clock plays a short melody. Using the frame with an empty hand does the same.",
+        "In Analog Select mode the signal strength picks the bell: 1 to 3 the first, 4 to 7 the second, 8 to 11 the third, 12 to 15 the fourth. A Tuning Hammer switches modes.",
+        "A comparator beside the frame reads the bell that rang last as 3, 7, 11 or 15.",
+        "The frame rings at most every half second and the same bell at most once a second. Faster pulses are dropped, never saved up. Its rings never ring a bell in.",
+        "A Belfry Rope hung under the frame steps it from the floor below.",
+        "Packs change the bell count, the cooldowns, the thresholds, the reach and ringing in under campanile/carillon/."
+      ],
+      "flavour": "One rope, four voices."
+    },
+    {
+      "id": "campanile:mourning_toll",
+      "category": "bells",
+      "title": "Heavy Iron Knell",
+      "subtitle": "A Toll for the Dead",
+      "icon": "campanile:iron_knell",
+      "order": 70,
+      "facts": [
+        "The Heavy Iron Knell hangs under a solid ceiling or from a chain, and drops when its support goes.",
+        "Each toll lulls every undead within 12 blocks for 7 seconds and makes it forget its target. Bosses ignore it.",
+        "Monster spawners within 10 blocks wait 6 seconds longer before their next spawn, never past their longest wait. A toll from redstone adds 3 seconds instead.",
+        "It tolls when used, when a Belfry Rope pulls it, or on a rising redstone signal, at most once every 8 seconds. An iron nugget in hand wears away with the toll.",
+        "A comparator reads 15 while the knell is still swinging.",
+        "Packs change the reach, the lull, the spawner delays, the cooldown and the affected tag under campanile/mourning_toll/."
+      ],
+      "flavour": "Heavy iron, slow voice."
+    },
+    {
+      "id": "campanile:dinner_bell",
+      "category": "bells",
+      "title": "Cast-Iron Dinner Bell",
+      "subtitle": "Come and Get It",
+      "icon": "campanile:dinner_bell",
+      "order": 75,
+      "facts": [
+        "The Cast-Iron Dinner Bell fixes to a wall, a fence or a wall post, and drops when its support goes.",
+        "Each ring gives every player within 12 blocks Called to Table for 30 seconds. The next meal eaten adds 2 saturation and ends the effect.",
+        "A player who got the bonus is not called to table again for 2 minutes.",
+        "Villagers within 20 blocks that are not trading or asleep walk to the bell for 10 seconds. Owned pets that are not sitting come too.",
+        "Animals and pets in a Shepherd's Collar answer from 40 blocks.",
+        "It rings when used or on a rising redstone signal, at most once every 5 seconds.",
+        "Packs change the reaches, the bonus, the cooldowns and whether villagers answer under campanile/dinner_bell/."
+      ],
+      "flavour": "Supper waits for no one."
+    },
+    {
+      "id": "campanile:soundboard",
+      "category": "bells",
+      "title": "Resonance Soundboard",
+      "subtitle": "Aim the Ring",
+      "icon": "campanile:resonance_soundboard",
+      "order": 80,
+      "facts": [
+        "A Resonance Soundboard goes directly behind a hung or mounted bell with its copper dish facing the bell. It works with the Belfry Chime, Oak Yoke, Iron Bell Stand, Carillon Frame and Heavy Iron Knell.",
+        "The ring then reaches 1.45 times as far, but only inside a 90 degree cone in front of the board. Nothing behind the board is touched.",
+        "Only one board counts per bell. A second board adds nothing.",
+        "Acoustic Wedges placed against the board halve how loud the ring sounds to players behind it.",
+        "Packs change the cone, the reach, the rear leak, the rear volume and the bells a board fits under campanile/soundboards/."
+      ],
+      "flavour": "Point the bell where it matters."
+    },
+    {
+      "id": "campanile:shatter_tone",
+      "category": "tuning",
+      "title": "Amethyst Striker",
+      "subtitle": "Shatter Tone",
+      "icon": "campanile:amethyst_striker",
+      "order": 21,
+      "facts": [
+        "An Amethyst Striker fits on a handbell at the Tuning Anvil like any clapper.",
+        "Each ring shatters mature amethyst clusters within 6 blocks into the shards a pickaxe would give, up to 16 clusters a ring. Budding amethyst and growing buds are never touched.",
+        "The ring reaches 80% as far, rings higher, and the handbell cooldown is three quarters of a second longer.",
+        "A bell backed by a Resonance Soundboard only harvests inside its cone. A protected block a player cannot break stays whole.",
+        "Packs add blocks to the tag campanile:resonant_harvestables, and set crystal_harvest_radius on any clapper under campanile/clappers/."
+      ],
+      "flavour": "A geode on a timer."
+    },
+    {
+      "id": "campanile:bell_foundry",
+      "category": "tuning",
+      "title": "Casting Crucible",
+      "subtitle": "Bell Foundry Mold",
+      "icon": "campanile:casting_crucible",
+      "order": 22,
+      "facts": [
+        "A Clay Mold Blank is cut on a stonecutter into a Flared, Beehive or Pagoda Bell Mold.",
+        "The Casting Crucible holds one mold and 4 of one bell metal: copper, iron or gold ingots, or amethyst or prismarine shards.",
+        "Over a lit campfire, magma block or lava the crucible pours a handbell in 10 seconds. Taking the heat away pauses the pour and keeps the metal.",
+        "A Flared bell rings like a bench-made one. A Beehive bell reaches 85% as far, rings again 20% sooner, pushes 15% harder and rings higher. A Pagoda bell reaches 15% farther, waits 20% longer, keeps Lulled and Discord 20% longer and rings lower.",
+        "A cast bell never rings faster than every three quarters of a second and never reaches past 24 blocks, whatever clapper, tassel or soundboard it has.",
+        "Packs add profiles under campanile/bell_profiles/, change the metals, charge and bounds under campanile/foundry/, and add heaters to the tag campanile:foundry_heaters."
+      ],
+      "flavour": "Clay, brick and patience."
+    },
+    {
+      "id": "campanile:echo_chamber",
+      "category": "bells",
+      "title": "Echo Keystone",
+      "subtitle": "Echo Chamber",
+      "icon": "campanile:echo_keystone",
+      "order": 81,
+      "facts": [
+        "Echo Vault Bricks are stone bricks set with amethyst. An Echo Keystone goes in the ceiling of a room built from them, with open air directly below it.",
+        "The vault is formed once at least 8 Echo Vault Bricks stand within 3 blocks of the keystone.",
+        "Any bell rung within 6 blocks of the keystone rings again from the keystone a second and a quarter later. The echo reaches 80% as far, its effects last half as long, and it never rings a bell in. The Heavy Iron Knell echoes its Lulled the same way.",
+        "A keystone rests 2 seconds after each echo, and an echo is never caught by a second keystone.",
+        "In a thunderstorm an echo reaches 75% as far, unless a Tempestas Still Air Pocket sits within 3 blocks of the keystone.",
+        "Packs change the brick count, catch radius, delay, strength and cooldown under campanile/echo_chamber/, and add storm stabilizers to the tag campanile:echo_stabilizers."
+      ],
+      "flavour": "Ring once, hear it twice."
+    },
+    {
+      "id": "campanile:censer_bell",
+      "category": "bells",
+      "title": "Swaying Censer Bell",
+      "subtitle": "Parry Bell",
+      "icon": "campanile:censer_bell",
+      "order": 82,
+      "facts": [
+        "The Swaying Censer Bell is a thimble bell worn in a Curios ring or hands slot. It never rings by hand.",
+        "Each time the wearer blocks a blow of at least 1 damage with a shield, it rings once around the wearer.",
+        "Tuned to an element at the Tuning Anvil, it gives tuned hostile mobs within 4.5 blocks 3 seconds of Discord. Tuned to a creature type, it gives them 3 seconds of Lulled and pushes them back a little.",
+        "It holds one tuning and takes no chord voices, clappers or tassels. A new reagent replaces the old tuning.",
+        "It rests 4 seconds after each ring, and a second worn censer bell shares that wait. Each ring wears it by 1, and copper ingots repair it.",
+        "Packs change the reach, wait, effect length and push under campanile/censer_bell/."
+      ],
+      "flavour": "A blocked blow sends a warning back."
+    },
+    {
+      "id": "campanile:wool_muffler",
+      "category": "bells",
+      "title": "Wool Muffler",
+      "subtitle": "Silent Stride",
+      "icon": "campanile:wool_muffler",
+      "order": 84,
+      "facts": [
+        "A Wool Muffler wraps a Chime Pin, Bell Anklet, Watchman's Rattle or Swaying Censer Bell. Craft the two together to fit it, and craft the wrapped bell with shears to cut it off again.",
+        "A wrapped bell rings at 60 percent volume.",
+        "Sneak-using a Wool Muffler in hand mutes every wrapped bell worn. A muted bell never rings on its own from falls, hits, shield blocks or mobs behind. Sneak-use it again to arm them.",
+        "With Perigee installed, a wrapped bell stays silent by itself while the wearer carries a shadow-sight lens, such as one set in a worn Phase Medallion, and stands in light below 7.",
+        "Mufflers take any dye, and the colour stays on the wrapped bell.",
+        "Packs change the volume, light level, lens tag and hand toggle under campanile/muffler_rules/."
+      ],
+      "flavour": "Quiet feet keep the deep dark asleep."
+    },
+    {
+      "id": "campanile:hollow_cast_bell",
+      "category": "bells",
+      "title": "Hollow-Cast Bell",
+      "subtitle": "Spirit Bell",
+      "icon": "campanile:hollow_cast_bell",
+      "order": 86,
+      "facts": [
+        "The Hollow-Cast Bell is made from amethyst shards and an iron ingot around Hollow Thread when Lararium is installed, or around a phantom membrane when it is not.",
+        "Rung within 6 blocks of a Lararium spirit room that listens for it, the room answers the call at once. Each room answers no more than once every 6 seconds.",
+        "Anywhere else the bell gives vexes, phantoms, allays, blazes and endermen within 12 blocks 6 seconds of Lulled.",
+        "Invisible mobs within 12 blocks glow for 3 seconds. Invisible players only glow when PvP is on.",
+        "Packs change the reach, timings and the ethereal mob tag under campanile/spirit_bell/ and campanile:ethereal_mobs."
+      ],
+      "flavour": "Hollow rooms keep their own time until something calls."
+    },
+    {
+      "id": "campanile:storm_bell",
+      "category": "bells",
+      "title": "Storm Bell",
+      "subtitle": "Thunder Toll",
+      "icon": "campanile:storm_bell",
+      "order": 88,
+      "facts": [
+        "The Storm Bell hangs under a ceiling or from a chain. It needs open sky above it or within 2 blocks beside it to hear the weather.",
+        "Lightning striking within 48 blocks tolls it. During a thunderstorm it also tolls by itself every 20 seconds. A volley of strikes tolls it at most once every 10 seconds.",
+        "Each toll lulls animals, villagers and pets within 16 blocks for 10 seconds, so a storm no longer scatters the herd.",
+        "Hostile mobs in reach get Discord for 6 seconds. A toll by hand or rope in clear weather gives 4 seconds.",
+        "With Fulgurum installed, a toll during a storm sends a harmless static pulse that primes Catcher Spires within 10 blocks for 15 seconds, at most once every 10 seconds.",
+        "It rings by hand or from a Belfry Rope at any time. In the Nether and the End it never tolls by itself.",
+        "Packs change the reaches, timers, effect lengths and the primed block tags under campanile/storm_bell/."
+      ],
+      "flavour": "The valley sleeps through the loudest night."
+    },
+    {
+      "id": "campanile:masters_hammer",
+      "category": "tuning",
+      "title": "Master's Hammer",
+      "subtitle": "Exact Pitch",
+      "icon": "campanile:masters_hammer",
+      "order": 23,
+      "facts": [
+        "The Master's Hammer tunes bells on a Tuning Anvil like the Tuning Hammer, one step per strike, with Sneak to strike down.",
+        "After each strike it shows how far the hum, tierce and nominal sit from true in cents, 12 cents to a step, and names the partial to raise next. Holding it while looking at the anvil shows the same readout in Jade.",
+        "The first over-strike on a bell is caught before it cracks. The catch costs 8 durability and leaves a mark on the bell, so a second over-strike cracks it as normal.",
+        "It refuses brazed bells, since the seam would split. It still mends a cracked bell with flux and solder loaded.",
+        "Packs change the cents per step, the saves per bell, the durability costs and the brazed rule under campanile/masters_hammer/."
+      ],
+      "flavour": "Measure twice, strike once."
+    },
+    {
+      "id": "campanile:processional_staff",
+      "category": "bells",
+      "title": "Processional Staff",
+      "subtitle": "Two Bells, One Hand",
+      "icon": "campanile:processional_staff",
+      "order": 90,
+      "facts": [
+        "The Processional Staff carries two handbells on brackets, upper and lower. Right-click a handbell onto the staff in the inventory to mount it. Right-click the staff with an empty cursor to take the lower bell off, then the upper.",
+        "Use rings the upper bell. Sneak-use rings the lower bell. Each bell keeps its own cooldown, so one cooling down never locks the other.",
+        "With two different tunings mounted, ringing one bell within 2 seconds of the other cuts the second bell's cooldown by a quarter, never below 15 ticks. Two bells with the same tuning get no cadence.",
+        "Mounted bells keep their clappers, tassels, profiles and ringing-in. A Glass Harmonica worn out on the staff breaks alone and leaves the other bell in place. The staff also swings as a light, slow club.",
+        "Packs change the cadence window, the cooldown cut, the floor, the tuning rule, ringing-in and the excluded bell tag under campanile/processional_staff/."
+      ],
+      "flavour": "One staff, two voices."
+    },
+    {
+      "id": "campanile:grand_belfry_crown",
+      "category": "bells",
+      "title": "Grand Belfry Crown",
+      "subtitle": "Every Bell in the Tower",
+      "icon": "campanile:grand_belfry_crown",
+      "order": 95,
+      "facts": [
+        "The Grand Belfry Crown rings up to four bell blocks within 24 blocks of it, with no ropes. It links Belfry Chimes, Oak Yokes, Iron Bell Stands, Carillon Frames, Iron Knells and Storm Bells.",
+        "Sneak-use a Brass Pitch Pipe or a Master's Hammer on a bell block to mark it. Use the same tool on the crown to link the bell to the next free channel. Sneak-use the crown with an empty hand to clear every link.",
+        "The crown reads redstone strength. A signal of 1 to 3 rings channel 1, 4 to 7 channel 2, 8 to 11 channel 3 and 12 to 15 channel 4. A comparator or a row of lamps picks the bell.",
+        "Each channel rings at most once a second, and a bell rung by the crown can never ring a crown again in the same moment, so tower loops stay quiet.",
+        "With a Perigee Orrery or Silver Plumb nearby, the crown rings channel 1 at dusk, channel 2 at midnight and channel 3 when a special moon rises. With a Fulgurum Reaction Prism or Triad Core nearby, an element reaction within reach tolls channel 4. Lararium Listeners and Hollow Hearts show as a bridge and drive the crown by redstone.",
+        "Rings from the crown never count toward ringing a bell in.",
+        "Packs change the reach, channel count, cooldown, bridge limit, bridge times and bridge channels under campanile/grand_belfry/ and the linked bells in the campanile:belfry_linkable block tag."
+      ],
+      "flavour": "The whole tower answers one hand."
+    }
+  ]
+}

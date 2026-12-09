@@ -1,0 +1,13 @@
+{
+  "max_bells": 4,
+  "min_step_cooldown_ticks": 10,
+  "per_slot_cooldown_ticks": 20,
+  "analog_thresholds": [
+    1,
+    4,
+    8,
+    12
+  ],
+  "grants_ring_in_xp": false,
+  "range_multiplier": 1.0
+}

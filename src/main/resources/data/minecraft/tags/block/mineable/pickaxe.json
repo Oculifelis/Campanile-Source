@@ -1,5 +1,16 @@
 {
   "values": [
-    "campanile:tuning_anvil"
+    "campanile:tuning_anvil",
+    "campanile:iron_bell_stand",
+    "campanile:guide_pulley",
+    "campanile:rope_cleat",
+    "campanile:door_chime",
+    "campanile:iron_knell",
+    "campanile:dinner_bell",
+    "campanile:casting_crucible",
+    "campanile:echo_vault_brick",
+    "campanile:echo_keystone",
+    "campanile:storm_bell",
+    "campanile:grand_belfry_crown"
   ]
 }

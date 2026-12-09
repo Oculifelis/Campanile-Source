@@ -21,11 +21,19 @@ import java.util.List;
  * @param stageStrength strength multiplier for rough, true, perfect
  * @param stageRadius   radius multiplier for rough, true, perfect
  * @param chordStrength strength of the root and of the second and third voices
+ * @param wardCooldown  ticks a Warding Chime waits after ringing by itself
+ * @param wardScan      ticks between a Warding Chime's checks for mobs
+ * @param discordReaction extra element reaction damage per level of Discord (0.25 = a quarter more)
+ * @param stormElement  aura a ring in a thunderstorm leaves with Tempestas installed (empty: none)
+ * @param stormSeconds  how long that aura lasts
  */
 public record TuneRules(int maxStep, double[] noteStrength, int crackDamage, int trueAt, int perfectAt,
-                        double[] stageStrength, double[] stageRadius, double[] chordStrength) {
+                        double[] stageStrength, double[] stageRadius, double[] chordStrength,
+                        int wardCooldown, int wardScan, double discordReaction, String stormElement,
+                        int stormSeconds) {
     public static final TuneRules DEFAULT = new TuneRules(6, new double[]{0.4D, 0.6D, 0.8D, 1.0D}, 20, 20, 80,
-            new double[]{1.0D, 1.25D, 1.5D}, new double[]{1.0D, 1.15D, 1.3D}, new double[]{1.0D, 0.6D, 0.4D});
+            new double[]{1.0D, 1.25D, 1.5D}, new double[]{1.0D, 1.15D, 1.3D}, new double[]{1.0D, 0.6D, 0.4D}, 200, 20, 0.25D,
+            "fundamentum:electric", 6);
     public static final Identifier ENTRY = Campanile.id("default");
 
     public static final DataTable<TuneRules> TABLE = DataTables
@@ -66,7 +74,12 @@ public record TuneRules(int maxStep, double[] noteStrength, int crackDamage, int
                 GsonHelper.getAsInt(json, "perfect_at", d.perfectAt()),
                 doubles(json, "stage_strength", d.stageStrength(), 3),
                 doubles(json, "stage_radius", d.stageRadius(), 3),
-                doubles(json, "chord_strength", d.chordStrength(), -1));
+                doubles(json, "chord_strength", d.chordStrength(), -1),
+                Math.max(1, GsonHelper.getAsInt(json, "ward_cooldown", d.wardCooldown())),
+                Math.max(1, GsonHelper.getAsInt(json, "ward_scan", d.wardScan())),
+                Math.max(0.0D, GsonHelper.getAsDouble(json, "discord_reaction", d.discordReaction())),
+                GsonHelper.getAsString(json, "storm_element", d.stormElement()),
+                Math.max(1, GsonHelper.getAsInt(json, "storm_seconds", d.stormSeconds())));
     }
 
     private static double[] doubles(JsonObject json, String key, double[] fallback, int size) {

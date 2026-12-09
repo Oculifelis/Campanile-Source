@@ -1,0 +1,7 @@
+{
+  "call_range_multiplier": 2.0,
+  "predator_alert_radius": 8.0,
+  "predator_alert_cooldown_ticks": 100,
+  "muster_post_radius": 24.0,
+  "drop_collar_on_death": true
+}

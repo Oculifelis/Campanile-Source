@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "campanile:clay_mold_blank",
+  "result": {
+    "id": "campanile:mold_beehive",
+    "count": 1
+  }
+}

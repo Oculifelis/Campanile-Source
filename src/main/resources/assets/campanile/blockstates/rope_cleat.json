@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,locked=false": {
+      "model": "campanile:block/rope_cleat"
+    },
+    "facing=east,locked=false": {
+      "model": "campanile:block/rope_cleat",
+      "y": 90
+    },
+    "facing=south,locked=false": {
+      "model": "campanile:block/rope_cleat",
+      "y": 180
+    },
+    "facing=west,locked=false": {
+      "model": "campanile:block/rope_cleat",
+      "y": 270
+    },
+    "facing=north,locked=true": {
+      "model": "campanile:block/rope_cleat_tied"
+    },
+    "facing=east,locked=true": {
+      "model": "campanile:block/rope_cleat_tied",
+      "y": 90
+    },
+    "facing=south,locked=true": {
+      "model": "campanile:block/rope_cleat_tied",
+      "y": 180
+    },
+    "facing=west,locked=true": {
+      "model": "campanile:block/rope_cleat_tied",
+      "y": 270
+    }
+  }
+}

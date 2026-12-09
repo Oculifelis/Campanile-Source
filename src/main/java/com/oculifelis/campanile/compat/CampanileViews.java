@@ -62,6 +62,13 @@ public final class CampanileViews {
                 () -> List.of(Component.translatable("info.campanile.accessories")));
         RecipeViews.info(() -> CampanileRegistry.handbells().stream().map(ItemStack::new).toList(),
                 () -> List.of(Component.translatable("info.campanile.handbells")));
+        for (Map.Entry<String, List<String>> e : WeekInfo.PAGES.entrySet()) {
+            RecipeViews.info(() -> e.getValue().stream()
+                            .map(id -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                    .getValue(com.oculifelis.campanile.Campanile.id(id))))
+                            .filter(s -> !s.isEmpty()).toList(),
+                    () -> List.of(Component.translatable("info.campanile." + e.getKey())));
+        }
     }
 
     private static List<Map.Entry<Identifier, Tuning>> sorted() {

@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:campfire",
+    "minecraft:soul_campfire",
+    "minecraft:magma_block",
+    "minecraft:lava",
+    {
+      "id": "fulgurum:warming_cairn",
+      "required": false
+    }
+  ]
+}

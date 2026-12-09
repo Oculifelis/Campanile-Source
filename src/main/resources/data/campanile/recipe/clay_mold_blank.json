@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CSC",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:clay_ball",
+    "S": "#minecraft:sand"
+  },
+  "result": {
+    "id": "campanile:clay_mold_blank",
+    "count": 2
+  }
+}

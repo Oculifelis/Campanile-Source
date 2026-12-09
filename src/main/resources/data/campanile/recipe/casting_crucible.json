@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "B B",
+    "BIB"
+  ],
+  "key": {
+    "B": "minecraft:bricks",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "campanile:casting_crucible",
+    "count": 1
+  }
+}

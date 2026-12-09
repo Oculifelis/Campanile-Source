@@ -1,0 +1,8 @@
+{
+  "item": "campanile:glass_harmonica",
+  "discord_multiplier": 1.5,
+  "lunar_night_extra_discord_multiplier": 0.2,
+  "lunar_night_save_durability_chance": 0.25,
+  "allow_anvil_hammering": false,
+  "repair_amount_per_cloth": 24
+}

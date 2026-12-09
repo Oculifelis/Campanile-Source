@@ -1,0 +1,11 @@
+{
+  "call_radius": 20.0,
+  "diner_buff_radius": 12.0,
+  "ring_cooldown_ticks": 100,
+  "called_to_table_duration_ticks": 600,
+  "bonus_meal_saturation": 2.0,
+  "player_meal_bonus_cooldown_ticks": 2400,
+  "rally_villagers": true,
+  "rally_duration_ticks": 200,
+  "collar_call_radius": 40.0
+}

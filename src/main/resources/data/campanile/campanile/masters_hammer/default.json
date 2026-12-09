@@ -1,0 +1,7 @@
+{
+  "standard_step_cents": 12,
+  "max_crack_saves_per_bell": 1,
+  "durability_cost_standard": 1,
+  "durability_cost_crack_save": 8,
+  "allow_brazed_bell_retune": false
+}

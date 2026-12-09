@@ -1,5 +1,12 @@
 {
   "values": [
-    "campanile:belfry_chime"
+    "campanile:belfry_chime",
+    "campanile:oak_yoke",
+    "campanile:tassel_loom",
+    "campanile:belfry_rope",
+    "campanile:pasture_post",
+    "campanile:carillon_frame",
+    "campanile:resonance_soundboard",
+    "campanile:acoustic_wedges"
   ]
 }

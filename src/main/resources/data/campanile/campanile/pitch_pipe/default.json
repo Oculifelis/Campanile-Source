@@ -1,0 +1,6 @@
+{
+  "guided_window_ticks": 200,
+  "guided_crack_chance_multiplier": 0.5,
+  "pipe_cooldown_ticks": 15,
+  "lararium_read_radius": 12
+}

@@ -1,0 +1,11 @@
+{
+  "item": "campanile:felt_clapper",
+  "range_multiplier": 0.7,
+  "range_flat_bonus": 0.0,
+  "lulled_duration_multiplier": 2.0,
+  "discord_duration_multiplier": 0.85,
+  "cooldown_delta_ticks": 0,
+  "suppresses_vibrations": true,
+  "pitch_shift_semitones": -2.5,
+  "min_range": 4.0
+}

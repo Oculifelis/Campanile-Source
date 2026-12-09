@@ -1,0 +1,12 @@
+{
+  "title": "Campanile",
+  "icon": "campanile:iron_handbell",
+  "chapters": [
+    {
+      "id": "campanile:overview",
+      "title": "Campanile",
+      "icon": "campanile:iron_handbell",
+      "order": 1
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GGG",
+    "GCG",
+    "PPP"
+  ],
+  "key": {
+    "G": "#c:glass_blocks",
+    "C": "minecraft:copper_nugget",
+    "P": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "campanile:glass_harmonica",
+    "count": 1
+  }
+}

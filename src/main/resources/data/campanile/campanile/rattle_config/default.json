@@ -1,0 +1,9 @@
+{
+  "scan_interval_ticks": 10,
+  "rear_cone_degrees": 120.0,
+  "detect_radius": 7.0,
+  "require_line_of_sight": true,
+  "cooldown_ticks": 120,
+  "hesitate_lulled_ticks": 40,
+  "ignored_entity_types": "campanile:rattle_ignored"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " N ",
+    "CGC",
+    " R "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_nugget",
+    "R": "campanile:reed_strip"
+  },
+  "result": {
+    "id": "campanile:censer_bell",
+    "count": 1
+  }
+}

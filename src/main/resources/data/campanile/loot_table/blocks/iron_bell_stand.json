@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "campanile:blocks/iron_bell_stand",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "campanile:iron_bell_stand"
+        }
+      ]
+    }
+  ]
+}

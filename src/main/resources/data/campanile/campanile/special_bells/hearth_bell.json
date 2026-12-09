@@ -1,0 +1,15 @@
+{
+  "item": "campanile:hearth_bell",
+  "ranges_by_stage": {
+    "rough": 16.0,
+    "rung_in": 20.0,
+    "perfect": 24.0
+  },
+  "cooldown_ticks": 40,
+  "anchor_search_radius": 5,
+  "anchor_tag": "campanile:hearth_anchors",
+  "pet_heal_duration_ticks": 60,
+  "pet_heal_immunity_ticks": 1200,
+  "lulled_duration_ticks": 160,
+  "call_speed": 1.1
+}

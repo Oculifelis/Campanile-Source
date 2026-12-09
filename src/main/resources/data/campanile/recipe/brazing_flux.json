@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:charcoal",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "campanile:brazing_flux",
+    "count": 4
+  }
+}

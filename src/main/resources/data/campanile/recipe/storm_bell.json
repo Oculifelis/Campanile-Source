@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " L ",
+    "CIC",
+    "CGC"
+  ],
+  "key": {
+    "L": "minecraft:lightning_rod",
+    "C": "minecraft:copper_block",
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "campanile:storm_bell",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "campanile:block/belfry_rope"
+    },
+    "axis=z": {
+      "model": "campanile:block/belfry_rope",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "campanile:block/belfry_rope",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

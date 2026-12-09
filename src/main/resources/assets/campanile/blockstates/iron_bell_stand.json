@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,hanging=false,has_bell=false,powered=false": {
+      "model": "campanile:block/iron_bell_stand"
+    },
+    "facing=east,hanging=false,has_bell=false,powered=false": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 90
+    },
+    "facing=south,hanging=false,has_bell=false,powered=false": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 180
+    },
+    "facing=west,hanging=false,has_bell=false,powered=false": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 270
+    },
+    "facing=north,hanging=false,has_bell=false,powered=true": {
+      "model": "campanile:block/iron_bell_stand"
+    },
+    "facing=east,hanging=false,has_bell=false,powered=true": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 90
+    },
+    "facing=south,hanging=false,has_bell=false,powered=true": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 180
+    },
+    "facing=west,hanging=false,has_bell=false,powered=true": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 270
+    },
+    "facing=north,hanging=false,has_bell=true,powered=false": {
+      "model": "campanile:block/iron_bell_stand_hung"
+    },
+    "facing=east,hanging=false,has_bell=true,powered=false": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 90
+    },
+    "facing=south,hanging=false,has_bell=true,powered=false": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 180
+    },
+    "facing=west,hanging=false,has_bell=true,powered=false": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 270
+    },
+    "facing=north,hanging=false,has_bell=true,powered=true": {
+      "model": "campanile:block/iron_bell_stand_hung"
+    },
+    "facing=east,hanging=false,has_bell=true,powered=true": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 90
+    },
+    "facing=south,hanging=false,has_bell=true,powered=true": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 180
+    },
+    "facing=west,hanging=false,has_bell=true,powered=true": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 270
+    },
+    "facing=north,hanging=true,has_bell=false,powered=false": {
+      "model": "campanile:block/iron_bell_stand"
+    },
+    "facing=east,hanging=true,has_bell=false,powered=false": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 90
+    },
+    "facing=south,hanging=true,has_bell=false,powered=false": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 180
+    },
+    "facing=west,hanging=true,has_bell=false,powered=false": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 270
+    },
+    "facing=north,hanging=true,has_bell=false,powered=true": {
+      "model": "campanile:block/iron_bell_stand"
+    },
+    "facing=east,hanging=true,has_bell=false,powered=true": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 90
+    },
+    "facing=south,hanging=true,has_bell=false,powered=true": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 180
+    },
+    "facing=west,hanging=true,has_bell=false,powered=true": {
+      "model": "campanile:block/iron_bell_stand",
+      "y": 270
+    },
+    "facing=north,hanging=true,has_bell=true,powered=false": {
+      "model": "campanile:block/iron_bell_stand_hung"
+    },
+    "facing=east,hanging=true,has_bell=true,powered=false": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 90
+    },
+    "facing=south,hanging=true,has_bell=true,powered=false": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 180
+    },
+    "facing=west,hanging=true,has_bell=true,powered=false": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 270
+    },
+    "facing=north,hanging=true,has_bell=true,powered=true": {
+      "model": "campanile:block/iron_bell_stand_hung"
+    },
+    "facing=east,hanging=true,has_bell=true,powered=true": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 90
+    },
+    "facing=south,hanging=true,has_bell=true,powered=true": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 180
+    },
+    "facing=west,hanging=true,has_bell=true,powered=true": {
+      "model": "campanile:block/iron_bell_stand_hung",
+      "y": 270
+    }
+  }
+}

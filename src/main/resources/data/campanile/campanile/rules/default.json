@@ -23,5 +23,10 @@
     1.0,
     0.6,
     0.4
-  ]
+  ],
+  "ward_cooldown": 200,
+  "ward_scan": 20,
+  "discord_reaction": 0.25,
+  "storm_element": "fundamentum:electric",
+  "storm_seconds": 6
 }

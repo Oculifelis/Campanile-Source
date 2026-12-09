@@ -1,0 +1,10 @@
+{
+  "id": "campanile:pagoda",
+  "mold_item": "campanile:mold_pagoda",
+  "range_multiplier": 1.15,
+  "cooldown_multiplier": 1.2,
+  "effect_duration_multiplier": 1.2,
+  "knockback_multiplier": 0.95,
+  "pitch_shift_semitones": -3.0,
+  "cast_ticks": 200
+}

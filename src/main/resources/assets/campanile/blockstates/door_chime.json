@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,hanging=true": {
+      "model": "campanile:block/door_chime_hanging"
+    },
+    "facing=east,hanging=true": {
+      "model": "campanile:block/door_chime_hanging",
+      "y": 90
+    },
+    "facing=south,hanging=true": {
+      "model": "campanile:block/door_chime_hanging",
+      "y": 180
+    },
+    "facing=west,hanging=true": {
+      "model": "campanile:block/door_chime_hanging",
+      "y": 270
+    },
+    "facing=north,hanging=false": {
+      "model": "campanile:block/door_chime_wall"
+    },
+    "facing=east,hanging=false": {
+      "model": "campanile:block/door_chime_wall",
+      "y": 90
+    },
+    "facing=south,hanging=false": {
+      "model": "campanile:block/door_chime_wall",
+      "y": 180
+    },
+    "facing=west,hanging=false": {
+      "model": "campanile:block/door_chime_wall",
+      "y": 270
+    }
+  }
+}

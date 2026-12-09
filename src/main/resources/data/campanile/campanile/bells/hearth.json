@@ -1,0 +1,10 @@
+{
+  "item": "campanile:hearth_bell",
+  "radius": 16.0,
+  "cooldown": 40,
+  "strength": 1.0,
+  "water_multiplier": 1.0,
+  "chime_multiplier": 1.5,
+  "pitch": 0.85,
+  "sound": "campanile:bell.gold"
+}

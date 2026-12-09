@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:storage_blocks/copper",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/iron",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/gold",
+      "required": false
+    },
+    "#minecraft:stone_bricks",
+    "minecraft:amethyst_block",
+    {
+      "id": "fulgurum:vitrified_basalt",
+      "required": false
+    },
+    {
+      "id": "fulgurum:calcined_saltstone",
+      "required": false
+    }
+  ]
+}

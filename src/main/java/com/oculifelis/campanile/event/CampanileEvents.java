@@ -20,6 +20,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import com.oculifelis.campanile.bell.RattleRule;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 
@@ -30,6 +32,47 @@ public final class CampanileEvents {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(CampanileEvents::onChangeTarget);
         NeoForge.EVENT_BUS.addListener(CampanileEvents::onDamaged);
+        NeoForge.EVENT_BUS.addListener(CampanileEvents::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(CampanileEvents::onFinishEating);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW, CampanileEvents::onShieldBlock);
+    }
+
+    private static void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (!(player.level() instanceof ServerLevel level) || player.isSpectator()) {
+            return;
+        }
+        RattleRule rule = RattleRule.get();
+        if ((level.getGameTime() + player.getId()) % rule.scanInterval() != 0) {
+            return;
+        }
+        ItemStack rattle = rattle(player);
+        if (!rattle.isEmpty()) {
+            rule.scan(level, player, rattle);
+        }
+    }
+
+    /** The rattle in the offhand, else the one in a Curios belt slot. */
+    public static ItemStack rattle(Player player) {
+        Item item = CampanileRegistry.WATCHMANS_RATTLE.get();
+        if (player.getOffhandItem().is(item)) {
+            return player.getOffhandItem();
+        }
+        return CuriosApi.getCuriosInventory(player).flatMap(inv -> inv.findFirstCurio(item))
+                .map(SlotResult::stack).orElse(ItemStack.EMPTY);
+    }
+
+    private static void onFinishEating(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Finish event) {
+        if (event.getEntity() instanceof Player player) {
+            com.oculifelis.campanile.bell.DinnerBell.onMealEaten(player, event.getItem());
+        }
+    }
+
+    /** Week 20: a clean shield block rings the wearer's Swaying Censer Bell. */
+    private static void onShieldBlock(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent event) {
+        if (event.getBlocked() && event.getEntity().level() instanceof ServerLevel level) {
+            com.oculifelis.campanile.bell.Censer.parried(level, event.getEntity(), event.getBlockedDamage());
+        }
     }
 
     private static void onChangeTarget(LivingChangeTargetEvent event) {
@@ -54,19 +97,31 @@ public final class CampanileEvents {
         if (found.isEmpty()) {
             return;
         }
-        ItemStack stack = found.get().stack();
-        Accessory acc = Accessories.of(item);
+        ringWorn(level, player, found.get().stack(), source);
+    }
+
+    /**
+     * Rings a worn bell stack hit by {@code source} when its accessory row triggers on it, it is off cooldown and no
+     * muffler silences it. A wrapped bell that does ring sounds softer.
+     *
+     * @return true when it rang
+     */
+    public static boolean ringWorn(ServerLevel level, Player player, ItemStack stack, DamageSource source) {
+        Accessory acc = Accessories.of(stack.getItem());
         Identifier tuningId = HandbellItem.tuning(stack);
-        if (acc == null || tuningId == null || player.getCooldowns().isOnCooldown(stack)) {
-            return;
+        if (acc == null || tuningId == null || player.getCooldowns().isOnCooldown(stack)
+                || com.oculifelis.campanile.bell.Muffler.silenced(player, stack)) {
+            return false;
         }
         Tuning tuning = Tunings.get(tuningId);
         if (tuning == null || !triggered(acc, tuning, source)) {
-            return;
+            return false;
         }
-        Ring.ringStack(level, player.position().add(0.0D, 0.5D, 0.0D), player, acc.radius(), acc.strength(), stack,
-                acc.sound(), acc.pitch());
+        com.oculifelis.campanile.bell.Muffler.softened(com.oculifelis.campanile.bell.Muffler.volumeOf(stack),
+                () -> Ring.ringStack(level, player.position().add(0.0D, 0.5D, 0.0D), player, acc.radius(),
+                        acc.strength(), stack, acc.sound(), acc.pitch()));
         player.getCooldowns().addCooldown(stack, acc.cooldown());
+        return true;
     }
 
     public static boolean triggered(Accessory acc, Tuning tuning, DamageSource source) {

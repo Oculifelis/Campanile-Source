@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ECE",
+    "CRC",
+    "ECE"
+  ],
+  "key": {
+    "E": "campanile:echo_vault_brick",
+    "C": "minecraft:copper_ingot",
+    "R": "campanile:reed_strip"
+  },
+  "result": {
+    "id": "campanile:echo_keystone",
+    "count": 1
+  }
+}

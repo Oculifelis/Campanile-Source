@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " P ",
+    "CBC",
+    " S "
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "campanile:brass_clacker",
+    "B": "minecraft:copper_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "campanile:watchmans_rattle",
+    "count": 1
+  }
+}
